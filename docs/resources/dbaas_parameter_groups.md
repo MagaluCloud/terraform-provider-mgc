@@ -3,12 +3,12 @@
 page_title: "mgc_dbaas_parameter_groups Resource - terraform-provider-mgc"
 subcategory: "Database"
 description: |-
-  Manages a DBaaS parameters groups
+  Manages a DBaaS parameter group. engine_name (e.g. mysql) and engine_version are required, must match an available DBaaS engine, and changing either forces a new group. name is required and description is optional; both can be updated in place.
 ---
 
 # mgc_dbaas_parameter_groups (Resource)
 
-Manages a DBaaS parameters groups
+Manages a DBaaS parameter group. `engine_name` (e.g. `mysql`) and `engine_version` are required, must match an available DBaaS engine, and changing either forces a new group. `name` is required and `description` is optional; both can be updated in place.
 
 ## Example Usage
 

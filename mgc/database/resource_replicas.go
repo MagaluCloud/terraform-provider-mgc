@@ -66,6 +66,10 @@ func (r *DBaaSReplicaResource) Configure(_ context.Context, req resource.Configu
 func (r *DBaaSReplicaResource) Schema(_ context.Context, _ resource.SchemaRequest, resp *resource.SchemaResponse) {
 	resp.Schema = schema.Schema{
 		Description: "Manages a DBaaS replica",
+		MarkdownDescription: "Manages a read replica of a DBaaS instance. Set `source_id` to the ID of the source " +
+			"`mgc_dbaas_instances` resource; changing `source_id` or `name` forces a new replica. " +
+			"`instance_type` is optional and expects the instance type name (e.g. `DP2-16-40`), not its ID, " +
+			"and apply waits until the replica is `ACTIVE`.",
 		Attributes: map[string]schema.Attribute{
 			"id": schema.StringAttribute{
 				Computed:    true,
