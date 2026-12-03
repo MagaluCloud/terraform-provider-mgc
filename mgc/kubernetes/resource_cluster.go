@@ -75,6 +75,10 @@ func (r *k8sClusterResource) Schema(_ context.Context, _ resource.SchemaRequest,
 	nameRule := regexp.MustCompile(`^[a-z]([-a-z0-9]{0,61}[a-z0-9])?$`)
 	resp.Schema = schema.Schema{
 		Description: "Kubernetes cluster resource in MGC",
+		MarkdownDescription: "Manages a Kubernetes cluster. Only `name` is required (lowercase letters, digits and `-`, " +
+			"at most 63 characters); changing `name`, or a configured `subnet_ids`, `cluster_ipv4_cidr` or " +
+			"`services_ipv4_cidr`, forces a new cluster, while changing `version` (format `vX.Y.Z`) upgrades it in place. " +
+			"Apply waits until the cluster reaches the `running` or `provisioned` state.",
 		Attributes: map[string]schema.Attribute{
 			"name": schema.StringAttribute{
 				Description: "Kubernetes cluster name. Must be unique within a namespace and follow naming rules.",
