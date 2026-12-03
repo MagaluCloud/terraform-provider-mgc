@@ -16,6 +16,9 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
 
+      - name: Fetch base branch
+        run: git fetch --depth=1 origin +refs/heads/${{ github.base_ref }}:refs/remotes/origin/${{ github.base_ref }}
+
       - name: Setup Go
         uses: actions/setup-go@f111f3307d8850f501ac008e886eec1fd1932a34 #v5.3.0
         with:
@@ -66,6 +69,20 @@ jobs:
             echo "EOF" >> $GITHUB_OUTPUT
           fi
 
+      - name: Check description drift
+        id: drift
+        continue-on-error: true
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          bash scripts/check_description_drift.sh 2>&1 | tee drift.txt
+          if [ ${PIPESTATUS[0]} -ne 0 ]; then
+            echo "drift<<EOF" >> $GITHUB_OUTPUT
+            cat drift.txt >> $GITHUB_OUTPUT
+            echo "EOF" >> $GITHUB_OUTPUT
+            exit 1
+          fi
+
       - name: Spell Check
         id: cspell
         continue-on-error: true
@@ -87,6 +104,7 @@ jobs:
           CSPELL_ERRORS: ${{ steps.cspell.outputs.cspell_errors }}
           DOCS_CHANGES: ${{ steps.gendocs.outputs.changes }}
           DOCS_CHANGED: ${{ steps.gendocs.outputs.docs_changed }}
+          DRIFT: ${{ steps.drift.outputs.drift }}
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           script: |
@@ -108,6 +126,12 @@ jobs:
               commentBody += `### 🔄 Documentation Changes Detected\n\nThe following changes were detected after generating documentation:\n\n\`\`\`diff\n${process.env.DOCS_CHANGES}\n\`\`\`\n\nPlease regenerate documentation locally ($ make generate-docs) and commit the changes.\n\n`;
             }
 
+            if (process.env.DRIFT) {
+              commentBody += `### ❌ Schema changed, description did not\n\n` +
+                `${process.env.DRIFT}\n\n` +
+                `Update the resource's \`MarkdownDescription\`: it is shown on docs.magalu.cloud.\n\n`;
+            }
+
             if (commentBody) {
               await github.rest.issues.createComment({
                 issue_number: context.issue.number,
@@ -118,6 +142,6 @@ jobs:
             }
 
       - name: Fail workflow if errors exist
-        if: steps.subcategory.outcome == 'failure' || steps.example.outcome == 'failure' || steps.empty.outcome == 'failure' || steps.cspell.outcome == 'failure' || steps.gendocs.outputs.docs_changed == 'true'
+        if: steps.subcategory.outcome == 'failure' || steps.example.outcome == 'failure' || steps.empty.outcome == 'failure' || steps.cspell.outcome == 'failure' || steps.gendocs.outputs.docs_changed == 'true' || steps.drift.outcome == 'failure'
         run: exit 1
 
