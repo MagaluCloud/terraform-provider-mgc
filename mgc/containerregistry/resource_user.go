@@ -47,6 +47,9 @@ func (r *ContainerRegistryUserResource) Configure(ctx context.Context, req resou
 func (r *ContainerRegistryUserResource) Schema(_ context.Context, _ resource.SchemaRequest, resp *resource.SchemaResponse) {
 	resp.Schema = schema.Schema{
 		Description: "Provisions the authenticated caller as a Container Registry user. The identity is resolved automatically from the API Key/Token.",
+		MarkdownDescription: "Manages the Container Registry user of the authenticated caller. This resource takes no arguments: " +
+			"the identity comes from the API Key/Token configured in the provider. " +
+			"Use its `id` as `user_id` in `mgc_container_registry_member`.",
 		Attributes: map[string]schema.Attribute{
 			"id": schema.StringAttribute{
 				Description: "Unique identifier of the container registry user",

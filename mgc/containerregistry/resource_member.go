@@ -54,6 +54,9 @@ func (r *ContainerRegistryMemberResource) Configure(ctx context.Context, req res
 func (r *ContainerRegistryMemberResource) Schema(_ context.Context, _ resource.SchemaRequest, resp *resource.SchemaResponse) {
 	resp.Schema = schema.Schema{
 		Description: "Manages the membership of a user in a Container Registry.",
+		MarkdownDescription: "Manages the membership of a user in a container registry. Set `registry_id` to the `id` of a " +
+			"`mgc_container_registries` and `user_id` to the `id` of a `mgc_container_registry_user`; changing either forces a replacement. " +
+			"`role` is optional and is updated in place.",
 		Attributes: map[string]schema.Attribute{
 			"id": schema.StringAttribute{
 				Description: "Unique identifier of the membership entry",
