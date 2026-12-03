@@ -3,12 +3,12 @@
 page_title: "mgc_block_storage_volume_attachment Resource - terraform-provider-mgc"
 subcategory: "Block Storage"
 description: |-
-  A block storage volume attachment.
+  Manages the attachment of a block storage volume to a virtual machine. Set block_storage_id to the ID of a mgc_block_storage_volumes resource and virtual_machine_id to the ID of a mgc_virtual_machine_instances resource; changing either one replaces the attachment. Apply polls the volume until its status is completed (up to 5 minutes).
 ---
 
 # mgc_block_storage_volume_attachment (Resource)
 
-A block storage volume attachment.
+Manages the attachment of a block storage volume to a virtual machine. Set `block_storage_id` to the ID of a `mgc_block_storage_volumes` resource and `virtual_machine_id` to the ID of a `mgc_virtual_machine_instances` resource; changing either one replaces the attachment. Apply polls the volume until its status is `completed` (up to 5 minutes).
 
 ## Example Usage
 

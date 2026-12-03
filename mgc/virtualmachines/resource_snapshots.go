@@ -57,8 +57,10 @@ type vmSnapshotsResourceModel struct {
 func (r *vmSnapshots) Schema(_ context.Context, _ resource.SchemaRequest, resp *resource.SchemaResponse) {
 	description := "Operations with snapshots for instances."
 	resp.Schema = schema.Schema{
-		Description:         description,
-		MarkdownDescription: description,
+		Description: description,
+		MarkdownDescription: "Manages a snapshot of a virtual machine instance. Set `virtual_machine_id` to the ID of a " +
+			"`mgc_virtual_machine_instances` resource and give the snapshot a `name`. " +
+			"The snapshot ID can then be used as `snapshot_id` in `mgc_virtual_machine_instances` to restore it.",
 		Attributes: map[string]schema.Attribute{
 			"id": schema.StringAttribute{
 				Description:   "The ID of the snapshot.",

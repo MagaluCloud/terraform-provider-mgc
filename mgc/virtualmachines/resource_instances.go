@@ -189,8 +189,11 @@ type VmInstancesNetworkInterfaceModel struct {
 func (r *vmInstances) Schema(_ context.Context, _ resource.SchemaRequest, resp *resource.SchemaResponse) {
 	description := "Manages virtual machine instances in Magalu Cloud."
 	resp.Schema = schema.Schema{
-		Description:         description,
-		MarkdownDescription: description,
+		Description: description,
+		MarkdownDescription: "Manages a virtual machine instance. `machine_type` and `image` expect names, not IDs, " +
+			"and `user_data` must be base64-encoded; set `snapshot_id` instead of `image` to restore from a VM snapshot. " +
+			"`name` and `machine_type` can be changed in place, changing `image`, `ssh_key_name`, `user_data`, " +
+			"`availability_zone` or `vpc_id` forces a replacement, and apply waits until the instance status is `completed`.",
 		Attributes: map[string]schema.Attribute{
 			"id": schema.StringAttribute{
 				Description: "The unique identifier of the virtual machine instance.",
