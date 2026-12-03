@@ -3,12 +3,12 @@
 page_title: "mgc_network_public_ips Resource - terraform-provider-mgc"
 subcategory: "Network"
 description: |-
-  Network Public IP
+  Manages a public IP created in a VPC. vpc_id is required and the allocated address is returned in public_ip. Changing vpc_id or description forces a replacement; use mgc_network_public_ips_attach to attach the IP to a network interface.
 ---
 
 # mgc_network_public_ips (Resource)
 
-Network Public IP
+Manages a public IP created in a VPC. `vpc_id` is required and the allocated address is returned in `public_ip`. Changing `vpc_id` or `description` forces a replacement; use `mgc_network_public_ips_attach` to attach the IP to a network interface.
 
 ## Example Usage
 

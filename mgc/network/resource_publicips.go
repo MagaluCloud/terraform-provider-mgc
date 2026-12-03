@@ -51,6 +51,9 @@ func (r *NetworkPublicIPResource) Configure(ctx context.Context, req resource.Co
 func (r *NetworkPublicIPResource) Schema(_ context.Context, _ resource.SchemaRequest, resp *resource.SchemaResponse) {
 	resp.Schema = schema.Schema{
 		Description: "Network Public IP",
+		MarkdownDescription: "Manages a public IP created in a VPC. `vpc_id` is required and the allocated address is " +
+			"returned in `public_ip`. Changing `vpc_id` or `description` forces a replacement; " +
+			"use `mgc_network_public_ips_attach` to attach the IP to a network interface.",
 		Attributes: map[string]schema.Attribute{
 			"id": schema.StringAttribute{
 				Description: "The ID of the public IP",
