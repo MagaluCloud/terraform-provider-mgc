@@ -1,5 +1,7 @@
 {
   "datasource.availability_zones": {
+    "description": "Lista das regiões e zonas de disponibilidade disponíveis.",
+    "original_description": "List of available regions and availability zones.",
     "command": "data \"mgc_availability_zones\" \"availability_zones\" {\n}\n\noutput \"availability_zones\" {\n  value = data.mgc_availability_zones.availability_zones.regions\n}",
     "attributes": [
       {
@@ -54,6 +56,8 @@
     ]
   },
   "datasource.block_storage_schedule": {
+    "description": "Programação de instantâneos de armazenamento em bloco",
+    "original_description": "Block storage snapshot schedule",
     "command": "data \"mgc_block_storage_schedule\" \"example\" {\n  id = \"schedule-12345\"\n}",
     "attributes": [
       {
@@ -149,6 +153,8 @@
     ]
   },
   "datasource.block_storage_schedules": {
+    "description": "Agendamentos de instantâneos de armazenamento em bloco",
+    "original_description": "Block storage snapshot schedules",
     "command": "data \"mgc_block_storage_schedules\" \"all_schedules\" {\n}",
     "attributes": [
       {
@@ -255,6 +261,8 @@
     ]
   },
   "datasource.block_storage_snapshot": {
+    "description": "Instantâneos de armazenamento em bloco",
+    "original_description": "Block storage snapshots",
     "command": "data \"mgc_block_storage_snapshot\" \"snapshot\" {\n  id         = mgc_block_storage_snapshot.my_snapshot.id\n}\n\noutput \"snapshot\" {\n  value = data.mgc_block_storage_snapshot.name\n}",
     "attributes": [
       {
@@ -474,6 +482,8 @@
     ]
   },
   "datasource.block_storage_volume": {
+    "description": "Volume de armazenamento em bloco",
+    "original_description": "Block storage volume",
     "command": "data \"mgc_block_storage_volume\" \"my-volume\" {\n  provider  = mgc.sudeste\n  volume_id = mgc_block_storage_volume.my_volume.id\n}\n\noutput \"my-volume\" {\n  value = data.mgc_block_storage_volume.my-volume.name\n}",
     "attributes": [
       {
@@ -632,6 +642,8 @@
     ]
   },
   "datasource.block_storage_volume_types": {
+    "description": "Tipos de volume de armazenamento em bloco",
+    "original_description": "Block-storage Volume Types",
     "command": "data \"mgc_block_storage_volume_types\" \"types\" {\n}\n\noutput \"types\" {\nvalue = {\n    for id, volume_types in data.mgc_block_storage_volume_types.types.volume_types :\n    id => {\n      id = volume_types.id\n      name = volume_types.name\n    }\n  }\n}",
     "attributes": [
       {
@@ -808,6 +820,8 @@
     ]
   },
   "datasource.container_credentials": {
+    "description": "Credenciais para autenticação no Registro de Contêineres",
+    "original_description": "Credentials for Container Registry authentication",
     "command": "data \"mgc_container_credentials\" \"creds\"{\n}",
     "attributes": [
       {
@@ -840,6 +854,8 @@
     ]
   },
   "datasource.container_images": {
+    "description": "Fonte de dados para imagens do Registro de Contêineres",
+    "original_description": "Data source for Container Registry Images",
     "command": "data \"mgc_container_images\" \"image\"{\n\tregistry_id = mgc_container_registries.registry.id\n\trepository_name = \"alohomora\"\n}",
     "attributes": [
       {
@@ -919,6 +935,8 @@
     ]
   },
   "datasource.container_registries": {
+    "description": "Fonte de dados para as listas do Registro de Contêineres",
+    "original_description": "Data source for Container Registry lists",
     "command": "data \"mgc_container_registries\" \"registry\"{\n}",
     "attributes": [
       {
@@ -989,6 +1007,8 @@
     ]
   },
   "datasource.container_registry_member": {
+    "description": "Recupera um único membro de um Registro de Contêineres.",
+    "original_description": "Retrieves a single member of a Container Registry.",
     "command": "data \"mgc_container_registry_member\" \"member\" {\n  registry_id = mgc_container_registries.registry.id\n  member_id   = mgc_container_registry_member.member.id\n}\n\noutput \"member\" {\n  value = data.mgc_container_registry_member.member\n}",
     "attributes": [
       {
@@ -1048,6 +1068,8 @@
     ]
   },
   "datasource.container_registry_members": {
+    "description": "Lista todos os membros de um Registro de Contêineres.",
+    "original_description": "Lists all members of a Container Registry.",
     "command": "data \"mgc_container_registry_members\" \"members\" {\n  registry_id = mgc_container_registries.registry.id\n}\n\noutput \"members\" {\n  value = data.mgc_container_registry_members.members\n}",
     "attributes": [
       {
@@ -1127,6 +1149,8 @@
     ]
   },
   "datasource.container_registry_proxy_cache": {
+    "description": "Recupera informações sobre um cache de proxy específico.",
+    "original_description": "Retrieves information about a specific proxy cache.",
     "command": "data \"mgc_container_registry_proxy_cache\" \"proxy_cache\" {\n  id = \"proxy-cache-id\"\n}\n\noutput \"proxy_cache\" {\n  value = {\n    id            = data.mgc_container_registry_proxy_cache.proxy_cache.id\n    name          = data.mgc_container_registry_proxy_cache.proxy_cache.name\n    description   = data.mgc_container_registry_proxy_cache.proxy_cache.description\n    provider_name = data.mgc_container_registry_proxy_cache.proxy_cache.provider_name\n    url           = data.mgc_container_registry_proxy_cache.proxy_cache.url\n    created_at    = data.mgc_container_registry_proxy_cache.proxy_cache.created_at\n    updated_at    = data.mgc_container_registry_proxy_cache.proxy_cache.updated_at\n  }\n}",
     "attributes": [
       {
@@ -1195,6 +1219,8 @@
     ]
   },
   "datasource.container_registry_proxy_caches": {
+    "description": "Listar todos os caches de proxy",
+    "original_description": "List all proxy caches",
     "command": "data \"mgc_container_registry_proxy_caches\" \"proxy_list\" {}\n\noutput \"proxy_list\" {\n  value = data.mgc_container_registry_proxy_caches.proxy_list.proxy_caches\n}",
     "attributes": [
       {
@@ -1265,6 +1291,8 @@
     ]
   },
   "datasource.container_registry_scan_status": {
+    "description": "Retorna o status atual de uma verificação de imagem no Container Registry.",
+    "original_description": "Returns the current status of a Container Registry image scan.",
     "command": "data \"mgc_container_registry_scan_status\" \"scan_status\" {\n  scan_id = mgc_container_registry_scan.scan.id\n}\n\noutput \"scans_status\" {\n  value = data.mgc_container_registry_scan_status.scan_status\n}",
     "attributes": [
       {
@@ -1573,6 +1601,8 @@
     ]
   },
   "datasource.container_registry_scan_vulnerabilities": {
+    "description": "Retorna a lista de vulnerabilidades encontradas em uma verificação de imagem do Container Registry.",
+    "original_description": "Returns the list of vulnerabilities found in a Container Registry image scan.",
     "command": "data \"mgc_container_registry_scan_vulnerabilities\" \"vulnerabilities\" {\n  scan_id = mgc_container_registry_scan.scan.id\n}\n\noutput \"vulnerabilities\" {\n  value = data.mgc_container_registry_scan_vulnerabilities.vulnerabilities\n}",
     "attributes": [
       {
@@ -1768,6 +1798,8 @@
     ]
   },
   "datasource.container_registry_scans": {
+    "description": "Exibe o histórico de varreduras de uma imagem específica em um Registro de Contêineres.",
+    "original_description": "Lists the scan history for a specific image in a Container Registry.",
     "command": "data \"mgc_container_registry_scans\" \"scans\" {\n  registry_id = mgc_container_registries.registry.id\n  repository_id = data.mgc_container_repository.repository.id\n  digest_or_tag = \"sha256:6b3de2e6b4ccfc5fae404042cb1a025b1de13c73458e50455e3143bf12e98eae\"\n}\n\noutput \"scans\" {\n  value = data.mgc_container_registry_scans.scans\n}",
     "attributes": [
       {
@@ -1957,6 +1989,8 @@
     ]
   },
   "datasource.container_registry_user": {
+    "description": "Retorna o usuário autenticado do Container Registry, o que é útil para obter o ID do usuário a ser utilizado em outros recursos.",
+    "original_description": "Returns the authenticated Container Registry user, useful for retrieving the user ID to use in other resources.",
     "command": "data \"mgc_container_registry_user\" \"user\" {}\n\noutput \"user\" {\n  value = data.mgc_container_registry_user.user\n}",
     "attributes": [
       {
@@ -1989,6 +2023,8 @@
     ]
   },
   "datasource.container_repositories": {
+    "description": "Fonte de dados para repositórios do Registro de Contêineres",
+    "original_description": "Data source for Container Registry Repositories",
     "command": "data \"mgc_container_repositories\" \"repository\"{\n\tregistry_id = mgc_container_registries.registry.id\n}",
     "attributes": [
       {
@@ -2059,6 +2095,8 @@
     ]
   },
   "datasource.container_repository": {
+    "description": "Recupera um único repositório de um Registro de Contêineres por meio de seu UUID.",
+    "original_description": "Retrieves a single repository from a Container Registry by its UUID.",
     "command": "data \"mgc_container_repository\" \"repository\" {\n  registry_id = mgc_container_registries.registry.id\n  id          = \"794d667e-95c3-4939-b509-72e51195184f\"\n}\n\noutput \"repository\" {\n  value = data.mgc_container_repository.repository\n}",
     "attributes": [
       {
@@ -2127,6 +2165,8 @@
     ]
   },
   "datasource.dbaas_cluster": {
+    "description": "Recupera informações sobre um cluster específico do DBaaS.",
+    "original_description": "Retrieves information about a specific DBaaS cluster.",
     "command": "data \"mgc_dbaas_cluster\" \"specific_test_cluster_pg\" {\n  id = mgc_dbaas_cluster.test_cluster_with_pg.id\n}",
     "attributes": [
       {
@@ -2332,6 +2372,8 @@
     ]
   },
   "datasource.dbaas_clusters": {
+    "description": "Recupera uma lista de clusters DBaaS, opcionalmente filtrada.",
+    "original_description": "Retrieves a list of DBaaS clusters, optionally filtered.",
     "command": "data \"mgc_dbaas_clusters\" \"all_clusters\" {}",
     "attributes": [
       {
@@ -2575,6 +2617,8 @@
     ]
   },
   "datasource.dbaas_engines": {
+    "description": "Uma lista dos mecanismos de banco de dados disponíveis.",
+    "original_description": "A list of available database engines.",
     "command": "# Data sources\ndata \"mgc_dbaas_engines\" \"active_engines\" {\n  status = \"ACTIVE\"\n}\n\ndata \"mgc_dbaas_engines\" \"deprecated_engines\" {\n  status = \"DEPRECATED\"\n}\n\ndata \"mgc_dbaas_engines\" \"all_engines\" {}",
     "attributes": [
       {
@@ -2636,6 +2680,8 @@
     ]
   },
   "datasource.dbaas_instance": {
+    "description": "Obter uma instância de banco de dados pelo ID.",
+    "original_description": "Get a database instance by ID.",
     "command": "data \"mgc_dbaas_instance\" \"test_instance\" {\n  id = \"test_instance_id\"\n}",
     "attributes": [
       {
@@ -2787,6 +2833,8 @@
     ]
   },
   "datasource.dbaas_instance_types": {
+    "description": "Uma lista dos tipos de instâncias de banco de dados disponíveis.",
+    "original_description": "A list of available database instance types.",
     "command": "data \"mgc_dbaas_instance_types\" \"active_instance_types\" {\n  status = \"ACTIVE\"\n}\n\ndata \"mgc_dbaas_instance_types\" \"deprecated_instance_types\" {\n  status = \"DEPRECATED\"\n}\n\ndata \"mgc_dbaas_instance_types\" \"all_instance_types\" {}",
     "attributes": [
       {
@@ -2857,6 +2905,8 @@
     ]
   },
   "datasource.dbaas_instances": {
+    "description": "Uma lista de instâncias de banco de dados.",
+    "original_description": "A list of database instances.",
     "command": "data \"mgc_dbaas_instances\" \"active_instances\" {\n  status = \"ACTIVE\"\n}\n\ndata \"mgc_dbaas_instances\" \"all_instances\" {}\n\ndata \"mgc_dbaas_instances\" \"deleted_instances\" {\n  status = \"DELETED\"\n}",
     "attributes": [
       {
@@ -3028,6 +3078,8 @@
     ]
   },
   "datasource.dbaas_instances_snapshot": {
+    "description": "Obter um instantâneo do banco de dados por ID.",
+    "original_description": "Get a database snapshot by ID.",
     "command": "data \"mgc_dbaas_instances_snapshot\" \"example\" {\n  id          = \"snapshot-123\"\n  instance_id = \"instance-123\"\n}",
     "attributes": [
       {
@@ -3096,6 +3148,8 @@
     ]
   },
   "datasource.dbaas_instances_snapshots": {
+    "description": "Listar todos os instantâneos de uma instância de banco de dados.",
+    "original_description": "List all snapshots for a database instance.",
     "command": "data \"mgc_dbaas_instances_snapshots\" \"all\" {\n  instance_id = \"instance-123\"\n}",
     "attributes": [
       {
@@ -3184,6 +3238,8 @@
     ]
   },
   "datasource.dbaas_parameter_group": {
+    "description": "Obter detalhes de um grupo de parâmetros por meio de seu ID",
+    "original_description": "Get parameter group details by its ID",
     "command": "data \"mgc_dbaas_parameter_group\" \"parameter_group_resource\" {\n  id = \"parameter-group-id\"\n}",
     "attributes": [
       {
@@ -3234,6 +3290,8 @@
     ]
   },
   "datasource.dbaas_parameter_groups": {
+    "description": "Listar todos os grupos de parâmetros",
+    "original_description": "List all parameter groups",
     "command": "data \"mgc_dbaas_parameter_groups\" \"parameter_groups_resource\" {\n}",
     "attributes": [
       {
@@ -3295,6 +3353,8 @@
     ]
   },
   "datasource.dbaas_parameters": {
+    "description": "Listar todos os parâmetros em um grupo de parâmetros",
+    "original_description": "List all parameters in a parameter group",
     "command": "data \"mgc_dbaas_parameters\" \"parameters\" {\n  parameter_group_id = \"parameters-group-id\"\n}",
     "attributes": [
       {
@@ -3347,6 +3407,8 @@
     ]
   },
   "datasource.dbaas_replica": {
+    "description": "Encontrar réplica do DBaaS pelo ID",
+    "original_description": "Find DBaaS replica by ID",
     "command": "data \"mgc_dbaas_replica\" \"replica\" {\n  id = \"replica-id\"\n}",
     "attributes": [
       {
@@ -3516,6 +3578,8 @@
     ]
   },
   "datasource.dbaas_replicas": {
+    "description": "Listar todas as réplicas do DBaaS",
+    "original_description": "List all DBaaS replicas",
     "command": "data \"mgc_dbaas_replicas\" \"all\" {\n}",
     "attributes": [
       {
@@ -3696,6 +3760,8 @@
     ]
   },
   "datasource.kubernetes_cluster": {
+    "description": "Fonte de dados para o cluster do Kubernetes no MGC",
+    "original_description": "Data source for Kubernetes cluster in MGC",
     "command": "data \"mgc_kubernetes_cluster\" \"cluster\" {\n  id = mgc_kubernetes_cluster.my_cluster.id\n}\n\noutput \"cluster\" {\n  value = data.mgc_kubernetes_cluster.cluster\n}",
     "attributes": [
       {
@@ -4285,6 +4351,8 @@
     ]
   },
   "datasource.kubernetes_cluster_kubeconfig": {
+    "description": "Obter o arquivo kubeconfig de um cluster do Kubernetes por cluster_id.",
+    "original_description": "Get the kubeconfig of a Kubernetes cluster by cluster_id.",
     "command": "data \"mgc_kubernetes_cluster_kubeconfig\" \"cluster\" {\n  cluster_id = mgc_kubernetes_cluster.my_cluster.id\n}\n\noutput \"cluster\" {\n  value = data.mgc_kubernetes_cluster_kubeconfig.cluster\n}",
     "attributes": [
       {
@@ -4308,6 +4376,8 @@
     ]
   },
   "datasource.kubernetes_clusters": {
+    "description": "Essa fonte de dados fornece uma lista de clusters.",
+    "original_description": "This data source provides a list of cluster.",
     "command": "data \"mgc_kubernetes_clusters\" \"clusterlist\"{\n}\n\noutput \"myclusters\" {\n  value = data.mgc_kubernetes_clusters.clusterlist\n}",
     "attributes": [
       {
@@ -4378,6 +4448,8 @@
     ]
   },
   "datasource.kubernetes_flavor": {
+    "description": "Opções disponíveis para clusters do Kubernetes.",
+    "original_description": "Available flavors for Kubernetes clusters.",
     "command": "data \"mgc_kubernetes_flavor\" \"flavor\" {\n}\n\noutput \"flavor_output\" {\n  value = data.mgc_kubernetes_flavor.flavor\n}",
     "attributes": [
       {
@@ -4495,6 +4567,8 @@
     ]
   },
   "datasource.kubernetes_node": {
+    "description": "Fonte de dados para o cluster do Kubernetes no MGC",
+    "original_description": "Data source for Kubernetes cluster in MGC",
     "command": "data \"mgc_kubernetes_node\" \"node\" {\n  nodepool_id = mgc_kubernetes_nodepool.my_nodepool.id\n  cluster_id  = mgc_kubernetes_cluster.my_cluster.id\n}\n\noutput \"node\" {\n  value = data.mgc_kubernetes_node.node\n}",
     "attributes": [
       {
@@ -4848,6 +4922,8 @@
     ]
   },
   "datasource.kubernetes_nodepool": {
+    "description": "Fonte de dados para o Nodepool do Kubernetes",
+    "original_description": "Data source for Kubernetes Nodepool",
     "command": "data \"mgc_kubernetes_nodepool\" \"nodepool\" {\n  id         = mgc_kubernetes_nodepool.my_nodepool.id\n  cluster_id = mgc_kubernetes_cluster.my_cluster.id\n}\n\noutput \"nodepool\" {\n  value = data.mgc_kubernetes_nodepool.nodepool\n}",
     "attributes": [
       {
@@ -5107,6 +5183,8 @@
     ]
   },
   "datasource.kubernetes_version": {
+    "description": "Veja as versões disponíveis do Kubernetes.",
+    "original_description": "Get the available versions of Kubernetes.",
     "command": "data \"mgc_kubernetes_version\" \"cluster_version\" {\n  include_deprecated = false\n}\n\noutput \"cluster_version_output\" {\n  value = data.mgc_kubernetes_version.cluster_version\n}",
     "attributes": [
       {
@@ -5150,6 +5228,8 @@
     ]
   },
   "datasource.lbaas_network": {
+    "description": "~> **AVISO:** O LBaaS no Magalu Cloud está em fase experimental; você pode encontrar problemas durante o provisionamento e o uso\n\nVeja os detalhes de um balanceador de carga de rede.",
+    "original_description": "~> **WARNING:** LBaaS in Magalu Cloud is in experimental stage, you may experience issues during provision and usage\n\nGet the details of a network load balancer.",
     "command": "data \"mgc_lbaas_network\" \"basic_http_lb\" {\n  id = mgc_lbaas_network.basic_http_lb.id\n}\n\noutput \"basic_http_lb_output\" {\n  value = data.mgc_lbaas_network.basic_http_lb\n}",
     "attributes": [
       {
@@ -5319,6 +5399,8 @@
     ]
   },
   "datasource.lbaas_network_backend": {
+    "description": "~> **AVISO:** O LBaaS no Magalu Cloud está em fase experimental; você pode encontrar problemas durante o provisionamento e o uso\n\nObtenha um backend específico do Balanceador de Carga de Rede por meio do ID do Balanceador de Carga e do ID do Backend. Inclui destinos.",
+    "original_description": "~> **WARNING:** LBaaS in Magalu Cloud is in experimental stage, you may experience issues during provision and usage\n\nGet a specific Network Load Balancer Backend by Load Balancer ID and Backend ID. Includes targets.",
     "command": "data \"mgc_lbaas_network_backends\" \"lbs_network_backends\" {\n  lb_id = mgc_lbaas_network.basic_http_lb.id\n}\n\noutput \"lbs_network_backends\" {\n  value = data.mgc_lbaas_network_backends.lbs_network_backends\n}",
     "attributes": [
       {
@@ -5443,6 +5525,8 @@
     ]
   },
   "datasource.lbaas_network_backends": {
+    "description": "~> **AVISO:** O LBaaS no Magalu Cloud está em fase experimental; você pode encontrar problemas durante o provisionamento e o uso\n\nLista os back-ends do Balanceador de Carga de Rede. Inclui destinos para cada back-end.",
+    "original_description": "~> **WARNING:** LBaaS in Magalu Cloud is in experimental stage, you may experience issues during provision and usage\n\nList Network Load Balancer Backends. Includes targets for each backend.",
     "command": "data \"mgc_lbaas_network_backend\" \"lbs_network_backend\" {\n  lb_id = mgc_lbaas_network.basic_http_lb.id\n  id    = mgc_lbaas_network.basic_http_lb.backends[0].id\n}\n\noutput \"lbs_network_backend\" {\n  value = data.mgc_lbaas_network_backend.lbs_network_backend\n}",
     "attributes": [
       {
@@ -5578,6 +5662,8 @@
     ]
   },
   "datasource.lbaas_network_certificate": {
+    "description": "~> **AVISO:** O LBaaS no Magalu Cloud está em fase experimental; você pode encontrar problemas durante o provisionamento e o uso\n\nObtenha um certificado TLS específico para o Balanceador de Carga de Rede usando o ID do Balanceador de Carga e o ID do Certificado.",
+    "original_description": "~> **WARNING:** LBaaS in Magalu Cloud is in experimental stage, you may experience issues during provision and usage\n\nGet a specific Network Load Balancer TLS Certificate by Load Balancer ID and Certificate ID.",
     "command": "data \"mgc_lbaas_network_certificate\" \"lbs_network_certificate\" {\n  lb_id = mgc_lbaas_network.basic_http_lb.id\n  id    = mgc_lbaas_network.basic_http_lb.tls_certificates[0].id\n}\n\noutput \"lbs_network_certificate\" {\n  value = data.mgc_lbaas_network_certificate.lbs_network_certificate\n}",
     "attributes": [
       {
@@ -5628,6 +5714,8 @@
     ]
   },
   "datasource.lbaas_network_certificates": {
+    "description": "~> **AVISO:** O LBaaS no Magalu Cloud está em fase experimental; você pode encontrar problemas durante o provisionamento e o uso\n\nListar certificados TLS para um balanceador de carga de rede.",
+    "original_description": "~> **WARNING:** LBaaS in Magalu Cloud is in experimental stage, you may experience issues during provision and usage\n\nList TLS Certificates for a Network Load Balancer.",
     "command": "data \"mgc_lbaas_network_certificates\" \"lbs_network_certificates\" {\n  lb_id = mgc_lbaas_network.basic_http_lb.id\n}\n\noutput \"lbs_network_certificates\" {\n  value = data.mgc_lbaas_network_certificates.lbs_network_certificates\n}",
     "attributes": [
       {
@@ -5689,6 +5777,8 @@
     ]
   },
   "datasource.lbaas_network_healthcheck": {
+    "description": "~> **AVISO:** O LBaaS no Magalu Cloud está em fase experimental; você pode encontrar problemas durante o provisionamento e o uso\n\nObtenha uma verificação de integridade específica do Balanceador de Carga de Rede por meio do ID do Balanceador de Carga e do ID da verificação de integridade.",
+    "original_description": "~> **WARNING:** LBaaS in Magalu Cloud is in experimental stage, you may experience issues during provision and usage\n\nGet a specific Network Load Balancer Health Check by Load Balancer ID and Health Check ID.",
     "command": "data \"mgc_lbaas_network_healthcheck\" \"lbs_network_healthcheck\" {\n  lb_id = mgc_lbaas_network.basic_http_lb.id\n  id    = mgc_lbaas_network.basic_http_lb.health_checks[0].id\n}\n\noutput \"lbs_network_healthcheck\" {\n  value = data.mgc_lbaas_network_healthcheck.lbs_network_healthcheck\n}",
     "attributes": [
       {
@@ -5811,6 +5901,8 @@
     ]
   },
   "datasource.lbaas_network_healthchecks": {
+    "description": "~> **AVISO:** O LBaaS no Magalu Cloud está em fase experimental; você pode encontrar problemas durante o provisionamento e o uso\n\nListar verificações de integridade de um balanceador de carga de rede.",
+    "original_description": "~> **WARNING:** LBaaS in Magalu Cloud is in experimental stage, you may experience issues during provision and usage\n\nList Health Checks for a Network Load Balancer.",
     "command": "data \"mgc_lbaas_network_healthchecks\" \"lbs_network_healthchecks\" {\n  lb_id = mgc_lbaas_network.basic_http_lb.id\n}\n\noutput \"lbs_network_healthchecks\" {\n  value = data.mgc_lbaas_network_healthchecks.lbs_network_healthchecks\n}",
     "attributes": [
       {
@@ -5944,6 +6036,8 @@
     ]
   },
   "datasource.lbaas_network_listener": {
+    "description": "~> **AVISO:** O LBaaS no Magalu Cloud está em fase experimental; você pode encontrar problemas durante o provisionamento e o uso\n\nObtenha um ouvinte específico do Balanceador de Carga de Rede por meio do ID do Balanceador de Carga e do ID do Ouvinte.",
+    "original_description": "~> **WARNING:** LBaaS in Magalu Cloud is in experimental stage, you may experience issues during provision and usage\n\nGet a specific Network Load Balancer Listener by Load Balancer ID and Listener ID.",
     "command": "data \"mgc_lbaas_network_listener\" \"lbs_network_listener\" {\n  lb_id = mgc_lbaas_network.basic_http_lb.id\n  id    = mgc_lbaas_network.basic_http_lb.listeners[0].id\n}\n\noutput \"lbs_network_listener\" {\n  value = data.mgc_lbaas_network_listener.lbs_network_listener\n}",
     "attributes": [
       {
@@ -6021,6 +6115,8 @@
     ]
   },
   "datasource.lbaas_network_listeners": {
+    "description": "~> **AVISO:** O LBaaS no Magalu Cloud está em fase experimental; você pode encontrar problemas durante o provisionamento e o uso\n\nListar os ouvintes de um balanceador de carga de rede.",
+    "original_description": "~> **WARNING:** LBaaS in Magalu Cloud is in experimental stage, you may experience issues during provision and usage\n\nList Listeners for a Network Load Balancer.",
     "command": "data \"mgc_lbaas_network_listeners\" \"lbs_network_listeners\" {\n  lb_id = mgc_lbaas_network.basic_http_lb.id\n}\n\noutput \"lbs_network_listeners\" {\n  value = data.mgc_lbaas_network_listeners.lbs_network_listeners\n}",
     "attributes": [
       {
@@ -6109,6 +6205,8 @@
     ]
   },
   "datasource.lbaas_networks": {
+    "description": "~> **AVISO:** O LBaaS no Magalu Cloud está em fase experimental; você pode encontrar problemas durante o provisionamento e o uso\n\nListar balanceadores de carga de rede.",
+    "original_description": "~> **WARNING:** LBaaS in Magalu Cloud is in experimental stage, you may experience issues during provision and usage\n\nList network load balancers.",
     "command": "data \"mgc_lbaas_network\" \"lbs\" {\n}\n\noutput \"basic_http_lb_output\" {\n  value = data.mgc_lbaas_networks.lbs\n}",
     "attributes": [
       {
@@ -6289,6 +6387,8 @@
     ]
   },
   "datasource.network_nat_gateway": {
+    "description": "Obtenha informações sobre um gateway NAT.",
+    "original_description": "Get information about a NAT Gateway.",
     "command": "data \"mgc_network_nat_gateway\" \"example\" {\n  id = \"nat-gateway-123456\"\n}\n\noutput \"nat_gateway_name\" {\n  value = data.mgc_network_nat_gateway.example.name\n}\n\noutput \"nat_gateway_description\" {\n  value = data.mgc_network_nat_gateway.example.description\n}\n\noutput \"nat_gateway_vpc_id\" {\n  value = data.mgc_network_nat_gateway.example.vpc_id\n}\n\noutput \"nat_gateway_zone\" {\n  value = data.mgc_network_nat_gateway.example.zone\n}",
     "attributes": [
       {
@@ -6339,6 +6439,8 @@
     ]
   },
   "datasource.network_public_ip": {
+    "description": "IP público da rede",
+    "original_description": "Network Public IP",
     "command": "data \"mgc_network_public_ip\" \"example\" {\n  id = mgc_network_public_ips.example.id\n}\n\noutput \"datasource_public_ip_id\" {\n  value = data.mgc_network_public_ip.example\n}",
     "attributes": [
       {
@@ -6389,6 +6491,8 @@
     ]
   },
   "datasource.network_public_ips": {
+    "description": "IPs públicos da rede",
+    "original_description": "Network Public IPs",
     "command": "data \"mgc_network_public_ips\" \"example\" {\n}",
     "attributes": [
       {
@@ -6450,6 +6554,8 @@
     ]
   },
   "datasource.network_security_group": {
+    "description": "Grupo de Segurança de Rede",
+    "original_description": "Network Security Group",
     "command": "data \"mgc_network_security_group\" \"example\" {\n  id = mgc_network_security_groups.example.id\n}\n\noutput \"datasource_security_group\" {\n  value = data.mgc_network_security_group.example\n}",
     "attributes": [
       {
@@ -6682,6 +6788,8 @@
     ]
   },
   "datasource.network_security_groups": {
+    "description": "Grupos de segurança de rede",
+    "original_description": "Network Security Groups",
     "command": "data \"mgc_network_security_groups\" \"example\" {\n}",
     "attributes": [
       {
@@ -6761,6 +6869,8 @@
     ]
   },
   "datasource.network_subnetpool": {
+    "description": "Conjunto de sub-redes da rede",
+    "original_description": "Network Subnet Pool",
     "command": "data \"mgc_network_subnetpool\" \"example\" {\n  id = \"subnetpool-id\" \n}\n\noutput \"subnetpool_cidr\" {\n  value = data.mgc_network_subnetpool.example\n}",
     "attributes": [
       {
@@ -6838,6 +6948,8 @@
     ]
   },
   "datasource.network_subnetpools": {
+    "description": "Grupos de sub-redes",
+    "original_description": "Network Subnet Pools",
     "command": "data \"mgc_network_subnetpools\" \"example\" {\n}",
     "attributes": [
       {
@@ -6899,6 +7011,8 @@
     ]
   },
   "datasource.network_vpc": {
+    "description": "Rede VPC",
+    "original_description": "Network VPC",
     "command": "data \"mgc_network_vpc\" \"example\" {\n  id = mgc_network_vpcs.example.id\n}\n\noutput \"datasource_vpc_id\" {\n  value = data.mgc_network_vpc.example\n}",
     "attributes": [
       {
@@ -6931,6 +7045,8 @@
     ]
   },
   "datasource.network_vpcs": {
+    "description": "VPCs de rede",
+    "original_description": "Network VPCs",
     "command": "data \"mgc_network_vpcs\" \"example\" {\n}",
     "attributes": [
       {
@@ -6974,6 +7090,8 @@
     ]
   },
   "datasource.network_vpcs_interface": {
+    "description": "Interface de rede VPC",
+    "original_description": "Network VPC Interface",
     "command": "data \"mgc_network_vpcs_interface\" \"example\" {\n  id = mgc_network_vpcs_interfaces.example.id\n}\n\noutput \"datasource_vpcs_interface\" {\n  value = data.mgc_network_vpcs_interface.example\n}",
     "attributes": [
       {
@@ -7145,6 +7263,8 @@
     ]
   },
   "datasource.network_vpcs_interfaces": {
+    "description": "Interfaces de rede VPC",
+    "original_description": "Network VPC Interfaces",
     "command": "data \"mgc_network_vpcs_interfaces\" \"example\" {\n}",
     "attributes": [
       {
@@ -7327,6 +7447,8 @@
     ]
   },
   "datasource.network_vpcs_peering": {
+    "description": "Peering de rede VPC",
+    "original_description": "Network VPC Peering",
     "command": "data \"mgc_network_vpcs_peering\" \"example\" {\n  id = \"your-peering-id\"\n}",
     "attributes": [
       {
@@ -7404,6 +7526,8 @@
     ]
   },
   "datasource.network_vpcs_peerings": {
+    "description": "Parcerias de rede VPC",
+    "original_description": "Network VPC Peerings",
     "command": "# All peerings of the current tenant.\ndata \"mgc_network_vpcs_peerings\" \"all\" {}\n\n# Only the peerings a given VPC takes part in.\ndata \"mgc_network_vpcs_peerings\" \"by_vpc\" {\n  vpc_id = \"your-vpc-id\"\n}",
     "attributes": [
       {
@@ -7501,6 +7625,8 @@
     ]
   },
   "datasource.network_vpcs_route": {
+    "description": "Rota da VPC da rede",
+    "original_description": "Network VPC Route",
     "command": "data \"mgc_network_vpcs_route\" \"example\" {\n  id     = mgc_network_vpcs_route.example.id\n  vpc_id = mgc_network_vpcs_route.example.vpc_id\n}\n\noutput \"route_example\" {\n  value = data.mgc_network_vpcs_route.example\n}",
     "attributes": [
       {
@@ -7587,6 +7713,8 @@
     ]
   },
   "datasource.network_vpcs_routes": {
+    "description": "Rotas da rede VPC",
+    "original_description": "Network VPC Routes",
     "command": "data \"mgc_network_vpcs_routes\" \"example\" {\n  vpc_id = mgc_network_vpcs_route.example.vpc_id\n}\n\noutput \"routes_example\" {\n  value = data.mgc_network_vpcs_routes.example\n}",
     "attributes": [
       {
@@ -7684,6 +7812,8 @@
     ]
   },
   "datasource.network_vpcs_subnet": {
+    "description": "Rede VPC Sub-rede",
+    "original_description": "Network VPC Subnet",
     "command": "data \"mgc_network_vpcs_subnet\" \"example\" {\n  id = mgc_network_vpcs_subnets.example.id\n}\n\noutput \"datasource_subnet_id\" {\n  value = data.mgc_network_vpcs_subnet.example\n}",
     "attributes": [
       {
@@ -7817,6 +7947,8 @@
     ]
   },
   "datasource.object_storage_bucket": {
+    "description": "Recupera informações sobre um bucket de armazenamento de objetos.",
+    "original_description": "Retrieves information about an object storage bucket.",
     "command": "data \"mgc_object_storage_bucket\" \"bucket\" {\n  name = \"bucket-name\"\n}\n\noutput \"bucket\" {\n  value = data.mgc_object_storage_bucket.bucket\n}",
     "attributes": [
       {
@@ -7932,6 +8064,8 @@
     ]
   },
   "datasource.object_storage_buckets": {
+    "description": "Recupera uma lista com todos os nomes dos buckets de armazenamento de objetos.",
+    "original_description": "Retrieves a list of all object storage bucket names.",
     "command": "data \"mgc_object_storage_buckets\" \"buckets\" {\n}\n\noutput \"buckets\" {\n  value = data.mgc_object_storage_buckets.buckets\n}",
     "attributes": [
       {
@@ -7946,6 +8080,8 @@
     ]
   },
   "datasource.object_storage_object": {
+    "description": "Recupera informações sobre um objeto de armazenamento.",
+    "original_description": "Retrieves information about an object storage object.",
     "command": "data \"mgc_object_storage_object\" \"object\" {\n  bucket = mgc_object_storage_buckets.my_bucket.bucket\n  key    = \"path/to/file.txt\"\n}\n\noutput \"object\" {\n  value = data.mgc_object_storage_object.object\n}",
     "attributes": [
       {
@@ -8014,6 +8150,8 @@
     ]
   },
   "datasource.object_storage_objects": {
+    "description": "Recupera uma lista de objetos em um bucket.",
+    "original_description": "Retrieves a list of objects in a bucket.",
     "command": "data \"mgc_object_storage_objects\" \"objects\" {\n  bucket = \"my-bucket\"\n}\n\noutput \"objects\" {\n  value = data.mgc_object_storage_objects.objects\n}",
     "attributes": [
       {
@@ -8075,6 +8213,8 @@
     ]
   },
   "datasource.ssh_keys": {
+    "description": "Obtenha as chaves SSH disponíveis.",
+    "original_description": "Get the available ssh keys.",
     "command": "data \"mgc_ssh_keys\" \"keys\" {\n}\n\noutput \"ssh_keys\" {\n  value = data.mgc_ssh_keys.keys\n}",
     "attributes": [
       {
@@ -8118,6 +8258,8 @@
     ]
   },
   "datasource.tag": {
+    "description": "Lê uma tag e seus valores.",
+    "original_description": "Reads a tag and its values.",
     "command": "data \"mgc_tag\" \"environment\" {\n  name = \"environment\"\n}\n\noutput \"environment_color\" {\n  value = data.mgc_tag.environment.color\n}\n\noutput \"environment_values\" {\n  value = [for value in data.mgc_tag.environment.values : value.name]\n}",
     "attributes": [
       {
@@ -8251,6 +8393,8 @@
     ]
   },
   "datasource.tag_attachment": {
+    "description": "Lê as tags de um recurso na nuvem, sem gerenciá-las. Retorna um erro se o recurso não tiver tags.",
+    "original_description": "Reads the tags of a cloud resource, without managing them. Fails if the resource has no tags.",
     "command": "# Reads the tags of a resource without taking ownership of them, which is what\n# the mgc_tag_attachment resource would do.\ndata \"mgc_tag_attachment\" \"vpc\" {\n  resource_id = \"b45659b5-2da2-4f60-9096-9d8dc7d96450\"\n}\n\noutput \"vpc_environment\" {\n  value = data.mgc_tag_attachment.vpc.tags[\"environment\"]\n}\n\noutput \"vpc_resource_type\" {\n  value = data.mgc_tag_attachment.vpc.resource_type\n}",
     "attributes": [
       {
@@ -8337,6 +8481,8 @@
     ]
   },
   "datasource.tag_attachments": {
+    "description": "Lê os recursos marcados, opcionalmente filtrados por tipo, região ou tag.",
+    "original_description": "Reads the tagged resources, optionally filtered by type, region or tag.",
     "command": "# Every resource of the tenant that carries at least one tag.\ndata \"mgc_tag_attachments\" \"all\" {\n}\n\n# Only the tagged VPCs of one region.\ndata \"mgc_tag_attachments\" \"vpcs\" {\n  resource_type = \"net.vpc\"\n  region        = \"br-se1\"\n}\n\noutput \"tagged_vpc_ids\" {\n  value = [for attachment in data.mgc_tag_attachments.vpcs.attachments : attachment.resource_id]\n}\n\ndata \"mgc_tag_attachments\" \"environment\" {\n  tag_name = \"environment\"\n}\n\noutput \"production_resources\" {\n  value = [\n    for attachment in data.mgc_tag_attachments.environment.attachments :\n    attachment.resource_id if attachment.tags[\"environment\"] == \"production\"\n  ]\n}",
     "attributes": [
       {
@@ -8461,6 +8607,8 @@
     ]
   },
   "datasource.tag_resource_types": {
+    "description": "Lê os tipos de recursos que aceitam tags.",
+    "original_description": "Reads the resource types that accept tags.",
     "command": "# Every type of resource that can be tagged.\ndata \"mgc_tag_resource_types\" \"all\" {\n}\n\n# Only the types owned by the network product.\ndata \"mgc_tag_resource_types\" \"network\" {\n  product = \"network\"\n}\n\noutput \"taggable_types\" {\n  value = [for type in data.mgc_tag_resource_types.all.resource_types : type.name]\n}",
     "attributes": [
       {
@@ -8522,6 +8670,8 @@
     ]
   },
   "datasource.tag_value": {
+    "description": "Lê o valor de uma tag.",
+    "original_description": "Reads a value of a tag.",
     "command": "data \"mgc_tag_value\" \"production\" {\n  tag_name = \"environment\"\n  name     = \"production\"\n}\n\noutput \"production_description\" {\n  value = data.mgc_tag_value.production.description\n}",
     "attributes": [
       {
@@ -8581,6 +8731,8 @@
     ]
   },
   "datasource.tag_values": {
+    "description": "Lê os valores de uma tag.",
+    "original_description": "Reads the values of a tag.",
     "command": "data \"mgc_tag_values\" \"environment\" {\n  tag_name = \"environment\"\n}\n\noutput \"environment_values\" {\n  value = [for value in data.mgc_tag_values.environment.values : value.name]\n}",
     "attributes": [
       {
@@ -8660,6 +8812,8 @@
     ]
   },
   "datasource.tags": {
+    "description": "Lê as etiquetas, opcionalmente filtradas por cor ou tipo.",
+    "original_description": "Reads the tags, optionally filtered by color or kind.",
     "command": "# Every tag of the tenant.\ndata \"mgc_tags\" \"all\" {\n}\n\n# Only the tags used for cost reporting.\ndata \"mgc_tags\" \"finops\" {\n  kinds = [\"finops\"]\n}\n\noutput \"finops_tag_names\" {\n  value = [for tag in data.mgc_tags.finops.tags : tag.name]\n}",
     "attributes": [
       {
@@ -8822,6 +8976,8 @@
     ]
   },
   "datasource.virtual_machine_images": {
+    "description": "Obtenha as imagens de máquinas virtuais disponíveis.",
+    "original_description": "Get the available virtual-machine images.",
     "command": "data \"mgc_virtual_machine_images\" \"images\" {\n}\n\noutput \"vm_images\" {\n  value = data.mgc_virtual_machine_images.images\n}",
     "attributes": [
       {
@@ -8901,6 +9057,8 @@
     ]
   },
   "datasource.virtual_machine_instance": {
+    "description": "Obter os detalhes da instância da máquina virtual disponível",
+    "original_description": "Get the available virtual-machine instance details",
     "command": "data \"mgc_virtual_machine_instance\" \"instance\" {\n  id = mgc_virtual_machine_instances.my_vm.id\n}\n\noutput \"vm_instance\" {\n  value = data.mgc_virtual_machine_instance.instance\n}",
     "attributes": [
       {
@@ -9178,6 +9336,8 @@
     ]
   },
   "datasource.virtual_machine_instances": {
+    "description": "Obter as instâncias de máquinas virtuais disponíveis.",
+    "original_description": "Get the available virtual-machine instances.",
     "command": "data \"mgc_virtual_machine_instances\" \"instances\" {\n}\n\noutput \"vm_instances\" {\n  value = data.mgc_virtual_machine_instances.instances\n}",
     "attributes": [
       {
@@ -9266,6 +9426,8 @@
     ]
   },
   "datasource.virtual_machine_snapshots": {
+    "description": "Essa fonte de dados fornece uma lista de instantâneos de máquinas virtuais.",
+    "original_description": "This data source provides a list of virtual machine snapshots.",
     "command": "data \"mgc_virtual_machine_snapshots\" \"snaps\" {\n}\n\noutput \"vm_snapshots\" {\n  value = data.mgc_virtual_machine_snapshots.snaps\n}",
     "attributes": [
       {
@@ -9372,6 +9534,8 @@
     ]
   },
   "datasource.virtual_machine_types": {
+    "description": "Obter os tipos de máquinas virtuais disponíveis.",
+    "original_description": "Get the available virtual-machine types.",
     "command": "data \"mgc_virtual_machine_types\" \"types\" {\n}\n\noutput \"vm_types\" {\n  value = data.mgc_virtual_machine_types.types\n}",
     "attributes": [
       {
@@ -9451,6 +9615,8 @@
     ]
   },
   "resource.block_storage_schedule": {
+    "description": "O recurso de programação de armazenamento em bloco permite que você gerencie programações automáticas de snapshots na Magalu Cloud.",
+    "original_description": "The block storage schedule resource allows you to manage automatic snapshot schedules in the Magalu Cloud.",
     "command": "# Example: Basic daily schedule with instant snapshots\n# Can be imported using: terraform import mgc_block_storage_schedule.daily_backup \"schedule-id\"\nresource \"mgc_block_storage_schedule\" \"daily_backup\" {\n  name                              = \"daily-backup-schedule\"\n  description                       = \"Daily backup schedule for production volumes\"\n  snapshot_type                     = \"instant\"\n  policy_retention_in_days          = 7\n  policy_frequency_daily_start_time = \"02:00:00\"\n}\n\n# Example: Weekly schedule with object snapshots and longer retention\n# Can be imported using: terraform import mgc_block_storage_schedule.weekly_backup \"schedule-id\"\nresource \"mgc_block_storage_schedule\" \"weekly_backup\" {\n  name                              = \"weekly-backup-schedule\"\n  description                       = \"Weekly backup schedule for development volumes\"\n  snapshot_type                     = \"object\"\n  policy_retention_in_days          = 30\n  policy_frequency_daily_start_time = \"23:00:00\"\n}\n\n# Example: Minimal schedule configuration (no description)\n# Can be imported using: terraform import mgc_block_storage_schedule.minimal_schedule \"schedule-id\"\nresource \"mgc_block_storage_schedule\" \"minimal_schedule\" {\n  name                              = \"minimal-schedule\"\n  snapshot_type                     = \"instant\"\n  policy_retention_in_days          = 1\n  policy_frequency_daily_start_time = \"23:30:00\"\n}",
     "attributes": [
       {
@@ -9547,6 +9713,8 @@
     "import": "# Example: Import an existing schedule\nterraform import mgc_block_storage_schedule.daily_backup \"schedule-123\""
   },
   "resource.block_storage_schedule_attach": {
+    "description": "Associa um volume de armazenamento em bloco a uma programação de instantâneos. Isso cria uma relação entre um volume e uma programação, permitindo que a programação crie instantâneos do volume.",
+    "original_description": "Attaches a block storage volume to a snapshot schedule. This creates a relationship between a volume and a schedule, allowing the schedule to create snapshots of the volume.",
     "command": "# Create a block storage volume\nresource \"mgc_block_storage_volumes\" \"example_volume\" {\n  name              = \"example-volume\"\n  availability_zone = \"br-ne1-a\"\n  size              = 50\n  type              = \"cloud_nvme1k\"\n}\n\n# Create a snapshot schedule\nresource \"mgc_block_storage_schedule\" \"daily_backup\" {\n  name                              = \"daily-backup-schedule\"\n  description                       = \"Daily backup schedule for production volumes\"\n  snapshot_type                     = \"instant\"\n  policy_retention_in_days          = 7\n  policy_frequency_daily_start_time = \"02:00:00\"\n}\n\n# Attach the volume to the schedule\nresource \"mgc_block_storage_schedule_attach\" \"example_attach\" {\n  schedule_id = mgc_block_storage_schedule.daily_backup.id\n  volume_id   = mgc_block_storage_volumes.example_volume.id\n}\n\n# Multiple volumes can be attached to the same schedule\nresource \"mgc_block_storage_volumes\" \"another_volume\" {\n  name              = \"another-volume\"\n  availability_zone = \"br-ne1-a\"\n  size              = 100\n  type              = \"cloud_nvme1k\"\n}\n\nresource \"mgc_block_storage_schedule_attach\" \"another_attach\" {\n  schedule_id = mgc_block_storage_schedule.daily_backup.id\n  volume_id   = mgc_block_storage_volumes.another_volume.id\n}\n\n# A volume can also be attached to multiple schedules\nresource \"mgc_block_storage_schedule\" \"weekly_backup\" {\n  name                              = \"weekly-backup-schedule\"\n  description                       = \"Weekly backup schedule for long-term retention\"\n  snapshot_type                     = \"object\"\n  policy_retention_in_days          = 30\n  policy_frequency_daily_start_time = \"03:00:00\"\n}\n\nresource \"mgc_block_storage_schedule_attach\" \"multi_schedule_attach\" {\n  schedule_id = mgc_block_storage_schedule.weekly_backup.id\n  volume_id   = mgc_block_storage_volumes.example_volume.id\n}",
     "attributes": [
       {
@@ -9571,6 +9739,8 @@
     "import": "# Import a block storage schedule attach resource\n# The import ID format is: schedule_id,volume_id\n\n# Example: Import an existing schedule-volume attachment\nterraform import mgc_block_storage_schedule_attach.example_attach \"schedule-123,volume-456\""
   },
   "resource.block_storage_snapshots": {
+    "description": "Gerencia um snapshot de armazenamento em bloco. Defina `volume_id` como o ID do volume do qual se deseja criar o snapshot, ou `snapshot_source_id` como o ID de um snapshot existente; `type` aceita `instant` (padrão) ou `object`. Alterar qualquer parâmetro que não seja `name` força uma substituição, e a aplicação aguarda até que o status do snapshot seja `completed`.",
+    "original_description": "Manages a block storage snapshot. Set `volume_id` to the ID of the volume to snapshot, or `snapshot_source_id` to the ID of an existing snapshot; `type` accepts `instant` (default) or `object`. Changing anything other than `name` forces a replacement, and apply waits until the snapshot status is `completed`.",
     "command": "resource \"mgc_block_storage_snapshots\" \"snapshot_example\" {\n  name        = \"snapshot-example-new\"\n  description = \"Example snapshot description\"\n  type        = \"instant\"\n  volume_id   = mgc_block_storage_volumes.example_volume.id\n}",
     "attributes": [
       {
@@ -9639,6 +9809,8 @@
     ]
   },
   "resource.block_storage_volume_attachment": {
+    "description": "Gerencia a conexão de um volume de armazenamento em bloco a uma máquina virtual. Defina `block_storage_id` como o ID de um recurso `mgc_block_storage_volumes` e `virtual_machine_id` como o ID de um recurso `mgc_virtual_machine_instances`; a alteração de qualquer um deles substitui a conexão. O `apply` verifica o volume até que seu status seja `completed` (até 5 minutos).",
+    "original_description": "Manages the attachment of a block storage volume to a virtual machine. Set `block_storage_id` to the ID of a `mgc_block_storage_volumes` resource and `virtual_machine_id` to the ID of a `mgc_virtual_machine_instances` resource; changing either one replaces the attachment. Apply polls the volume until its status is `completed` (up to 5 minutes).",
     "command": "resource \"mgc_block_storage_volume_attachment\" \"attach_example\" {\n  block_storage_id = mgc_block_storage_volumes.my_storage.id\n  virtual_machine_id = mgc_virtual_machine_instances.my_vm.id\n}",
     "attributes": [
       {
@@ -9662,6 +9834,8 @@
     ]
   },
   "resource.block_storage_volumes": {
+    "description": "Gerencia um volume de armazenamento em bloco: `name`, `size` (em GB) e `type` são obrigatórios, e `type` deve conter o nome do tipo de volume, não seu ID. Alterar `snapshot_id` (o ID de um snapshot de armazenamento em bloco a partir do qual o volume será criado) ou `availability_zone` força uma substituição. A aplicação aguarda até que o status do volume seja `completed`.",
+    "original_description": "Manages a block storage volume: `name`, `size` (in GB) and `type` are required, and `type` expects the volume type name, not its ID. Changing `snapshot_id` (the ID of a block storage snapshot to create the volume from) or `availability_zone` forces a replacement. Apply waits until the volume status is `completed`.",
     "command": "resource \"mgc_block_storage_volumes\" \"example_volume\" {\n  name              = \"example-volume-renamed\"\n  availability_zone = \"br-ne1-a\"\n  size              = 200\n  type              = \"cloud_nvme1k\"\n}",
     "attributes": [
       {
@@ -9740,6 +9914,8 @@
     "import": "terraform import mgc_block_storage_volumes.example_volume 123"
   },
   "resource.container_registries": {
+    "description": "Gerencia um registro de contêineres. `name` é obrigatório e `proxy_cache_id` é opcional; `proxy_cache_id` recebe o `id` de um `mgc_container_registry_proxy_cache`, e não seu nome. O registro não pode ser atualizado no local: alterar `name` ou `proxy_cache_id` força uma substituição.",
+    "original_description": "Manages a container registry. `name` is required and `proxy_cache_id` is optional; `proxy_cache_id` takes the `id` of a `mgc_container_registry_proxy_cache`, not its name. The registry cannot be updated in place: changing `name` or `proxy_cache_id` forces a replacement.",
     "command": "resource \"mgc_container_registries\" \"registry\" {\n  name           = \"my_registry\"\n  proxy_cache_id = \"proxy_cache_id\"\n}",
     "attributes": [
       {
@@ -9772,6 +9948,8 @@
     ]
   },
   "resource.container_registry_member": {
+    "description": "Gerencia a filiação de um usuário em um registro de contêineres. Defina `registry_id` como o `id` de um `mgc_container_registries` e `user_id` como o `id` de um `mgc_container_registry_user`; a alteração de qualquer um deles força uma substituição. `role` é opcional e é atualizado no local.",
+    "original_description": "Manages the membership of a user in a container registry. Set `registry_id` to the `id` of a `mgc_container_registries` and `user_id` to the `id` of a `mgc_container_registry_user`; changing either forces a replacement. `role` is optional and is updated in place.",
     "command": "resource \"mgc_container_registry_member\" \"member\" {\n  registry_id = mgc_container_registries.registry.id\n  user_id     = mgc_container_registry_user.user.id\n  role        = \"developer\"\n}",
     "attributes": [
       {
@@ -9832,6 +10010,8 @@
     "import": "terraform import mgc_container_registry_member.member <registry_id>,<member_id>"
   },
   "resource.container_registry_proxy_cache": {
+    "description": "Gerencia um cache proxy de um registro de contêineres. `name` (4 a 63 caracteres), `provider_name` e `url` são obrigatórios; `access_key` e `access_secret` são credenciais opcionais para o registro proxy. Alterar `provider_name` força uma substituição; os demais campos são atualizados no próprio campo.",
+    "original_description": "Manages a container registry proxy cache. `name` (4 to 63 characters), `provider_name` and `url` are required; `access_key` and `access_secret` are optional credentials for the proxied registry. Changing `provider_name` forces a replacement; the other fields are updated in place.",
     "command": "resource \"mgc_container_registry_proxy_cache\" \"example\" {\n  name          = \"terraform-proxy-cache\"\n  description   = \"description\"\n  provider_name = \"docker-hub\"\n  url           = \"https://hub.docker.com\"\n  access_key    = \"access_key\"\n  access_secret = \"access_secret\"\n}",
     "attributes": [
       {
@@ -9919,6 +10099,8 @@
     "import": "terraform import mgc_container_registry_proxy_cache.my_proxy <proxy_id>"
   },
   "resource.container_registry_scan": {
+    "description": "Agenda uma verificação de vulnerabilidades para uma imagem armazenada em um Registro de Contêineres.\n\nA criação deste recurso agenda a verificação e aguarda até que ela seja concluída antes de retornar. As varreduras são imutáveis: alterar qualquer parâmetro de entrada (`registry_id`, `repository_id` ou `digest_or_tag`) força uma nova varredura, e a destruição do recurso apenas o remove do estado do Terraform — a varredura é preservada como histórico no registro.",
+    "original_description": "Schedules a vulnerability scan for an image stored in a Container Registry.\n\nCreating this resource schedules the scan and waits until it finishes before returning. Scans are immutable: changing any input (`registry_id`, `repository_id` or `digest_or_tag`) forces a new scan, and destroying the resource only removes it from Terraform state — the scan is preserved as history in the registry.",
     "command": "resource \"mgc_container_registry_scan\" \"scan\" {\n  registry_id   = mgc_container_registries.registry.id\n  repository_id = data.mgc_container_repository.repository.id\n  digest_or_tag = \"sha256:6b3de2e6b4ccfc5fae404042cb1a025b1de13c73458e50455e3143bf12e98eae\"\n}",
     "attributes": [
       {
@@ -10097,6 +10279,8 @@
     ]
   },
   "resource.container_registry_user": {
+    "description": "Gerencia o usuário do Container Registry do chamador autenticado. Esse recurso não aceita argumentos: a identidade é obtida a partir da chave/token da API configurada no provedor. Use seu `id` como `user_id` em `mgc_container_registry_member`.",
+    "original_description": "Manages the Container Registry user of the authenticated caller. This resource takes no arguments: the identity comes from the API Key/Token configured in the provider. Use its `id` as `user_id` in `mgc_container_registry_member`.",
     "command": "resource \"mgc_container_registry_user\" \"user\" {}",
     "attributes": [
       {
@@ -10130,6 +10314,8 @@
     "import": "terraform import mgc_container_registry_user.user <user_id>"
   },
   "resource.dbaas_clusters": {
+    "description": "Gerencia um cluster de DBaaS (Banco de Dados como Serviço).",
+    "original_description": "Manages a DBaaS (Database-as-a-Service) Cluster.",
     "command": "resource \"mgc_dbaas_clusters\" \"my_cluster\" {\n  name                  = \"test-cluster\"\n  user                  = \"clusteradmin\"\n  password              = \"aVerySecureClu$terP@ssw0rd\"\n  engine_name           = \"mysql\"\n  engine_version        = \"8.0\"\n  instance_type         = var.instance_type_label_cluster\n  volume_size           = 100\n  volume_type           = \"CLOUD_NVME15K\"\n  backup_retention_days = 7\n  backup_start_at       = \"03:00:00\"\n  parameter_group_id    = mgc_dbaas_parameter_groups.cluster_pg.id\n  deletion_protected    = true\n}\n\nresource \"mgc_dbaas_clusters\" \"my_cluster_no_parameter_group\" {\n  name                  = \"test-cluster-nopg-${random_pet.name.id}\"\n  user                  = \"clusteradmin2\"\n  password              = \"anotherS&cureP@sswordClu1\"\n  engine_name           = \"mysql\"\n  engine_version        = \"8.0\"\n  instance_type         = var.instance_type_label_cluster\n  volume_size           = 50\n  backup_retention_days = 5\n  backup_start_at       = \"02:00:00\"\n}",
     "attributes": [
       {
@@ -10381,6 +10567,8 @@
     "import": "terraform import mgc_dbaas_clusters.my_cluster_no_parameter_group <cluster_id>"
   },
   "resource.dbaas_instances": {
+    "description": "Para gerenciar uma instância DBaaS, você deve definir `engine_name` como `mysql` ou `postgresql` e a versão em `engine_version`. O parâmetro `instance_type` deve receber o nome do tipo de instância (por exemplo, `DP2-8-40`), e não seu ID.",
+    "original_description": "To manage a DBaaS instance you should set `engine_name` to `mysql` or `postgresql` and the version in `engine_version`. `instance_type` expects the instance type name (e.g. `DP2-8-40`), not its ID.",
     "command": "resource \"mgc_dbaas_instances\" \"test_instance\" {\n  name                  = \"test-instance\"\n  user                  = \"dbadmin\"\n  password              = \"examplepassword\"\n  engine_name           = \"mysql\"\n  engine_version        = \"8.0\"\n  instance_type         = \"DP2-8-40\"\n  volume_size           = 50\n  volume_type           = \"CLOUD_NVME15K\"\n  backup_retention_days = 10\n  backup_start_at       = \"16:00:00\"\n  deletion_protected    = true\n}",
     "attributes": [
       {
@@ -10557,6 +10745,8 @@
     ]
   },
   "resource.dbaas_instances_snapshots": {
+    "description": "Gerencia um snapshot de uma instância DBaaS. Defina `instance_id` como o ID de um recurso `mgc_dbaas_instances` e preencha `name` e `description`, todos obrigatórios; alterar qualquer um deles força a criação de um novo snapshot. O apply aguarda até que o snapshot esteja `AVAILABLE`.",
+    "original_description": "Manages a snapshot of a DBaaS instance. Set `instance_id` to the ID of a `mgc_dbaas_instances` resource and fill in `name` and `description`, all required; changing any of them forces a new snapshot. Apply waits until the snapshot is `AVAILABLE`.",
     "command": "# Create a snapshot for a DBaaS instance\nresource \"mgc_dbaas_instances_snapshots\" \"example\" {\n  instance_id  = mgc_dbaas_instances.my_instance.id\n  name        = \"example-snapshot\"\n  description = \"Snapshot created via Terraform\"\n}",
     "attributes": [
       {
@@ -10599,6 +10789,8 @@
     "import": "terraform import mgc_dbaas_instances_snapshots.example \"instance-123,snapshot-456\""
   },
   "resource.dbaas_parameter_groups": {
+    "description": "Gerencia um grupo de parâmetros do DBaaS. `engine_name` (por exemplo, `mysql`) e `engine_version` são obrigatórios, devem corresponder a um mecanismo do DBaaS disponível e a alteração de qualquer um deles força a criação de um novo grupo. `name` é obrigatório e `description` é opcional; ambos podem ser atualizados diretamente.",
+    "original_description": "Manages a DBaaS parameter group. `engine_name` (e.g. `mysql`) and `engine_version` are required, must match an available DBaaS engine, and changing either forces a new group. `name` is required and `description` is optional; both can be updated in place.",
     "command": "# Create a custom parameter group\nresource \"mgc_dbaas_parameter_groups\" \"example\" {\n  engine_name    = \"mysql\"\n  engine_version = \"8.0\"\n  name           = \"my-custom-parameters\"\n}",
     "attributes": [
       {
@@ -10650,6 +10842,8 @@
     "import": "terraform import mgc_dbaas_parameter_groups.example \"parameter-group-id\""
   },
   "resource.dbaas_parameters": {
+    "description": "Gerencia um único parâmetro dentro de um grupo de parâmetros do DBaaS. Defina `parameter_group_id` como o ID de um recurso `mgc_dbaas_parameter_groups`; alterá-lo ou alterar `name` força a criação de um novo parâmetro. `value` aceita uma string, um valor booleano ou um número e pode ser atualizado diretamente.",
+    "original_description": "Manages a single parameter inside a DBaaS parameter group. Set `parameter_group_id` to the ID of a `mgc_dbaas_parameter_groups` resource; changing it or `name` forces a new parameter. `value` accepts a string, bool or number and can be updated in place.",
     "command": "# Customize a parameter in a parameter group\nresource \"mgc_dbaas_parameters\" \"example\" {\n  parameter_group_id = \"parameter-group-id\"\n  name               = \"max_connections\"\n  value              = \"300\"\n}",
     "attributes": [
       {
@@ -10692,6 +10886,8 @@
     "import": "terraform import mgc_dbaas_parameters.example \"parameter-group-id,parameter-id\""
   },
   "resource.dbaas_replicas": {
+    "description": "Gerencia uma réplica de leitura de uma instância DBaaS. Defina `source_id` como o ID do recurso `mgc_dbaas_instances` de origem; alterar `source_id` ou `name` força a criação de uma nova réplica. `instance_type` é opcional e deve conter o nome do tipo de instância (por exemplo, `DP2-16-40`), e não seu ID; a aplicação aguarda até que a réplica esteja no estado `ACTIVE`.",
+    "original_description": "Manages a read replica of a DBaaS instance. Set `source_id` to the ID of the source `mgc_dbaas_instances` resource; changing `source_id` or `name` forces a new replica. `instance_type` is optional and expects the instance type name (e.g. `DP2-16-40`), not its ID, and apply waits until the replica is `ACTIVE`.",
     "command": "resource \"mgc_dbaas_replicas\" \"dbaas_replica\" {\n  name      = \"dbaas-read-replica\"\n  source_id = \"source-id\"\n}",
     "attributes": [
       {
@@ -10761,6 +10957,8 @@
     "import": "terraform import mgc_dbaas_replicas.example \"replica-id\""
   },
   "resource.kubernetes_cluster": {
+    "description": "Gerencia um cluster do Kubernetes. Apenas o `name` é obrigatório (letras minúsculas, dígitos e `-`, no máximo 63 caracteres); alterar o `name`, ou um `subnet_ids`, `cluster_ipv4_cidr` ou `services_ipv4_cidr` configurado, força a criação de um novo cluster, enquanto alterar a `version` (formato `vX.Y.Z`) o atualiza sem recriá-lo. O apply aguarda até que o cluster atinja o estado `running` ou `provisioned`.",
+    "original_description": "Manages a Kubernetes cluster. Only `name` is required (lowercase letters, digits and `-`, at most 63 characters); changing `name`, or a configured `subnet_ids`, `cluster_ipv4_cidr` or `services_ipv4_cidr`, forces a new cluster, while changing `version` (format `vX.Y.Z`) upgrades it in place. Apply waits until the cluster reaches the `running` or `provisioned` state.",
     "command": "resource \"mgc_kubernetes_cluster\" \"cluster\" {\n  name                 = \"my-cluster\"\n  version              = mgc_kubernetes_version.versions[0].version\n  enabled_server_group = false\n  description          = \"Cluster Example\"\n}",
     "attributes": [
       {
@@ -10893,6 +11091,8 @@
     "import": "terraform import mgc_kubernetes_cluster.cluster 123"
   },
   "resource.kubernetes_nodepool": {
+    "description": "Gerencia um conjunto de nós em um cluster do Kubernetes. `cluster_id` recebe o `id` de um `mgc_kubernetes_cluster`, e `flavor_name`, `name` e `replicas` são obrigatórios; `replicas` define apenas o tamanho inicial, e alterações posteriores a esse valor são ignoradas. Alterar `cluster_id`, `name`, `labels`, `taints`, `max_pods_per_node` ou um `subnet_ids` configurado força a criação de um novo conjunto de nós, e a aplicação fica em espera até que o conjunto de nós esteja no estado `Running`.",
+    "original_description": "Manages a node pool in a Kubernetes cluster. `cluster_id` takes the `id` of an `mgc_kubernetes_cluster`, and `flavor_name`, `name` and `replicas` are required; `replicas` only sets the initial size, and later changes to it are ignored. Changing `cluster_id`, `name`, `labels`, `taints`, `max_pods_per_node` or a configured `subnet_ids` forces a new node pool, and apply waits until the node pool is `Running`.",
     "command": "resource \"mgc_kubernetes_nodepool\" \"nodepool\" {\n  name         = \"gandalf\"\n  cluster_id   = mgc_kubernetes_cluster.cluster_with_nodepool.id\n  flavor_name  = kubernetes_flavor.flavors[0].name\n  replicas     = 1\n  min_replicas = 1\n  max_replicas = 5\n  version      = mgc_kubernetes_cluster.cluster_with_nodepool.version\n\n  # Optional labels, set only at creation. Changing them recreates the node pool.\n  # To remove every label, set `labels = {}`. Deleting the block keeps the labels\n  # already in state.\n  labels = {\n    environment = \"staging\"\n    team        = \"devX\"\n    tier        = \"backend\"\n  }\n}",
     "attributes": [
       {
@@ -11072,6 +11272,8 @@
     "import": "terraform import mgc_kubernetes_nodepool.nodepool my_cluster_id,my_nodepool_id\nterraform import mgc_kubernetes_nodepool.nodepool ac9709ae-b298-41c6-bc58-92a6b8b92d8b,cc3ae8e5-07ae-4c45-8573-600bd26e9f40"
   },
   "resource.lbaas_network": {
+    "description": "~> **AVISO:** O LBaaS no Magalu Cloud está em fase experimental; você pode encontrar problemas durante o provisionamento e o uso\n\nGerencia balanceadores de carga de rede no Magalu Cloud.",
+    "original_description": "~> **WARNING:** LBaaS in Magalu Cloud is in experimental stage, you may experience issues during provision and usage\n\nManages network load balancers in Magalu Cloud.",
     "command": "resource \"mgc_lbaas_network\" \"basic_http_lb\" {\n  name        = \"basic-http-lb-${random_id.suffix.hex}-and-more\"\n  description = \"Basic HTTP load balancer for web servers\"\n  type        = \"proxy\"\n  visibility  = \"internal\"\n  vpc_id      = local.vpc_id\n\n  # Backend configuration for web servers\n  backends = [\n    {\n      name              = \"web-backend\"\n      description       = \"Backend for web servers\"\n      balance_algorithm = \"round_robin\"\n      targets_type      = \"raw\"\n      panic_threshold   = 50\n\n      targets = [\n        {\n          ip_address = \"192.168.30.4\"\n          port       = 80\n        }\n      ]\n    }\n  ]\n\n  # HTTP listener\n  listeners = [\n    {\n      name         = \"http-listener\"\n      description  = \"HTTP listener on port 80\"\n      port         = 80\n      protocol     = \"tcp\"\n      backend_name = \"web-backend\"\n    }\n  ]\n\n  # Basic ACL to allow all HTTP traffic\n  acls = [\n    {\n      name             = \"allow-http\"\n      action           = \"ALLOW\"\n      ethertype        = \"IPv4\"\n      protocol         = \"tcp\"\n      remote_ip_prefix = \"0.0.0.0/0\"\n    }\n  ]\n}",
     "attributes": [
       {
@@ -11585,6 +11787,8 @@
     "import": "terraform import mgc_lbaas_network.http_proxy my_lbaas_id"
   },
   "resource.network_nat_gateway": {
+    "description": "Gerencia um recurso de gateway NAT.",
+    "original_description": "Manages a NAT Gateway resource.",
     "command": "terraform {\n  required_providers {\n    mgc = {\n      source = \"MagaluCloud/mgc\"\n    }\n  }\n}\n\nresource \"mgc_network_nat_gateway\" \"my_ngateway\" {\n  name        = \"example-nat-gateway\"\n  description = \"Example NAT Gateway\"\n  vpc_id      = \"vpc-123456\"\n  zone        = \"zone-1\"\n}",
     "attributes": [
       {
@@ -11636,6 +11840,8 @@
     "import": "#!/bin/bash\n\nterraform import mgc_network_nat_gateway.my_ngateway 123456"
   },
   "resource.network_public_ips": {
+    "description": "Gerencia um IP público criado em uma VPC. O parâmetro `vpc_id` é obrigatório, e o endereço alocado é retornado em `public_ip`. Alterar `vpc_id` ou `description` força uma substituição; use `mgc_network_public_ips_attach` para associar o IP a uma interface de rede.",
+    "original_description": "Manages a public IP created in a VPC. `vpc_id` is required and the allocated address is returned in `public_ip`. Changing `vpc_id` or `description` forces a replacement; use `mgc_network_public_ips_attach` to attach the IP to a network interface.",
     "command": "resource \"mgc_network_public_ips\" \"example\" {\n  description = \"example public ip\"\n  vpc_id      = mgc_network_vpc.example.id\n}",
     "attributes": [
       {
@@ -11678,6 +11884,8 @@
     "import": "terraform import mgc_network_public_ips.example 123"
   },
   "resource.network_public_ips_attach": {
+    "description": "Atribui um IP público a uma interface de rede. Tanto `public_ip_id` (o `id` de `mgc_network_public_ips`) quanto `interface_id` (um ID de interface de rede, como o `id` de `mgc_network_vpcs_interfaces`) são obrigatórios. A alteração de qualquer um deles força uma substituição.",
+    "original_description": "Attaches a public IP to a network interface. Both `public_ip_id` (the `id` of `mgc_network_public_ips`) and `interface_id` (a network interface ID, such as the `id` of `mgc_network_vpcs_interfaces`) are required. Changing either one forces a replacement.",
     "command": "resource \"mgc_network_public_ips_attach\" \"example\" {\n  public_ip_id = mgc_network_public_ips.example.id\n  interface_id = mgc_network_vpcs_interfaces.primary_interface.id\n}",
     "attributes": [
       {
@@ -11702,6 +11910,8 @@
     "import": "terraform import mgc_network_public_ips_attach.example public_ip_id,interface_id"
   },
   "resource.network_security_groups": {
+    "description": "Gerencia um grupo de segurança de rede. Apenas `name` é obrigatório; defina `disable_default_rules` como `true` para criar o grupo sem as regras padrão. Alterar qualquer argumento força uma substituição; adicione regras com `mgc_network_security_groups_rules`.",
+    "original_description": "Manages a network security group. Only `name` is required; set `disable_default_rules` to `true` to create the group without the default rules. Changing any argument forces a replacement; add rules with `mgc_network_security_groups_rules`.",
     "command": "resource \"mgc_network_security_groups\" \"example\" {\n  name                  = \"example-security-group\"\n  description           = \"An example security group\"\n  disable_default_rules = false\n}\n\noutput \"security_group_id\" {\n  value = mgc_network_security_groups.example\n}\n\nresource \"mgc_network_security_groups\" \"example2\" {\n  name                  = \"example-security-group3\"\n}\n\noutput \"security_group_id2\" {\n  value = mgc_network_security_groups.example2\n}",
     "attributes": [
       {
@@ -11744,6 +11954,8 @@
     "import": "terraform import mgc_network_security_groups.example 123"
   },
   "resource.network_security_groups_attach": {
+    "description": "Atribui um grupo de segurança a uma interface de rede. Tanto `security_group_id` quanto `interface_id` são obrigatórios, e `interface_id` aceita um ID de interface de rede, como o `id` de `mgc_network_vpcs_interfaces` ou o `network_interface_id` de uma VM. A alteração de qualquer um deles força a substituição.",
+    "original_description": "Attaches a security group to a network interface. Both `security_group_id` and `interface_id` are required, and `interface_id` takes a network interface ID, such as the `id` of `mgc_network_vpcs_interfaces` or the `network_interface_id` of a VM. Changing either one forces a replacement.",
     "command": "resource \"mgc_network_security_groups_attach\" \"attach_example\" {\n  security_group_id = mgc_network_security_groups.example.id\n  interface_id = mgc_network_vpcs_interfaces.interface_example.id\n}\n\noutput \"security_group_attach_id\" {\n  value = mgc_network_security_groups_attach.attach_example\n}",
     "attributes": [
       {
@@ -11768,6 +11980,8 @@
     "import": "# For importing the resource into the state file you must provide the security group id and the network id separated by a comma.\nterraform import mgc_network_security_groups_attach.example 123,098"
   },
   "resource.network_security_groups_rules": {
+    "description": "Gerencia uma regra de grupo de segurança. `security_group_id`, `direction` (`ingress` ou `egress`) e `ethertype` (`IPv4` ou `IPv6`) são obrigatórios; `protocol` aceita `tcp`, `udp`, `icmp` ou `icmpv6`; `port_range_min` e `port_range_max` devem estar entre 1 e 65535; e `remote_ip_prefix` aceita um CIDR. A alteração de qualquer argumento força uma substituição.",
+    "original_description": "Manages a security group rule. `security_group_id`, `direction` (`ingress` or `egress`) and `ethertype` (`IPv4` or `IPv6`) are required; `protocol` accepts `tcp`, `udp`, `icmp` or `icmpv6`, `port_range_min` and `port_range_max` must be between 1 and 65535, and `remote_ip_prefix` takes a CIDR. Changing any argument forces a replacement.",
     "command": "resource \"mgc_network_security_groups_rules\" \"allow_ssh\" {\n  description      = \"Allow incoming SSH traffic\"\n  direction        = \"ingress\"\n  ethertype        = \"IPv4\"\n  port_range_max   = 22\n  port_range_min   = 22\n  protocol         = \"tcp\"\n  remote_ip_prefix = \"0.0.0.0/0\"\n  security_group_id = mgc_network_security_groups.example.id\n}\n\nresource \"mgc_network_security_groups_rules\" \"allow_ssh_ipv6\" {\n  description      = \"Allow incoming SSH traffic from IPv6\"\n  direction        = \"ingress\"\n  ethertype        = \"IPv6\"\n  port_range_max   = 22\n  port_range_min   = 22\n  protocol         = \"tcp\"\n  remote_ip_prefix = \"::/0\"\n  security_group_id = mgc_network_security_groups.example.id\n}",
     "attributes": [
       {
@@ -11855,6 +12069,8 @@
     "import": "terraform import mgc_network_security_groups_rules.example 123"
   },
   "resource.network_subnetpools": {
+    "description": "Conjunto de sub-redes da rede",
+    "original_description": "Network Subnet Pool",
     "command": "resource \"mgc_network_subnetpools\" \"main_subnetpool\" {\n  name        = \"main-subnetpool\"\n  description = \"Main Subnet Pool\"\n  cidr        = \"172.26.0.0/16\"\n}",
     "attributes": [
       {
@@ -11897,6 +12113,8 @@
     "import": "terraform import mgc_network_subnetpools.example 123"
   },
   "resource.network_vpcs": {
+    "description": "Rede VPC",
+    "original_description": "Network VPC",
     "command": "resource \"mgc_network_vpcs\" \"example\" {\n  name        = \"example-vpc\"\n  description = \"An example VPC\"\n}",
     "attributes": [
       {
@@ -11930,6 +12148,8 @@
     "import": "terraform import mgc_network_vpcs.example 123"
   },
   "resource.network_vpcs_interfaces": {
+    "description": "Interface de rede VPC",
+    "original_description": "Network VPC Interface",
     "command": "resource \"mgc_network_vpcs_interfaces\" \"interface_example\" {\n  name       = \"example-interface\"\n  vpc_id     = mgc_network_vpcs.example.id\n  subnet_ids = [\"subnet-id\"]\n  ip_address = \"172.18.106.110\"\n}",
     "attributes": [
       {
@@ -11999,6 +12219,8 @@
     "import": "terraform import mgc_network_vpcs_interfaces.example 123"
   },
   "resource.network_vpcs_peering": {
+    "description": "Cria uma conexão de peering entre duas VPCs do seu locatário.\n\nNão há nenhum convite a ser aceito — `requester` e `accepter` são apenas rótulos para os dois lados (eles reaparecem como `direct_role` de cada membro). A conexão é bidirecional e é provisionada assim que é criada; nada precisa ser aprovado. Ambas as VPCs devem pertencer ao seu locatário.\n\nPara habilitar o tráfego, adicione um `mgc_network_vpcs_route` em cada VPC, cada um apontando para o CIDR de uma sub-rede na outra VPC.\n\nA API de peering não possui endpoint de atualização; portanto, toda alteração de atributo substitui o recurso.",
+    "original_description": "Creates a peering connection between two VPCs of your tenant.\n\nThere is no invitation to accept — `requester` and `accepter` are only labels for the two sides (they reappear as each member's `direct_role`). The connection is bidirectional and is provisioned as soon as it is created; nothing has to be approved. Both VPCs must belong to your tenant.\n\nTo enable traffic, add one `mgc_network_vpcs_route` on each VPC, each pointing to the CIDR of a subnet in the other VPC.\n\nThe peering API has no update endpoint, so every attribute change replaces the resource.",
     "command": "resource \"mgc_network_vpcs_peering\" \"example\" {\n  name             = \"peering-prod-to-db\"\n  description      = \"Peering between the production VPC and the database VPC\"\n  requester_vpc_id = \"your-requester-vpc-id\"\n  accepter_vpc_id  = \"your-accepter-vpc-id\"\n}",
     "attributes": [
       {
@@ -12077,6 +12299,8 @@
     "import": "terraform import mgc_network_vpcs_peering.example ac9709ae-b298-41c6-bc58-92a6b8b92d8b"
   },
   "resource.network_vpcs_route": {
+    "description": "Adiciona uma rota à tabela de rotas de uma VPC.\n\nPara permitir que duas VPCs em peering se comuniquem, crie uma rota em cada VPC com os destinos cruzados: em cada lado, defina `peering_id` como o peering da VPC e `cidr_destination` como o CIDR de uma sub-rede na outra VPC.\n\nO peering deve estar no status `completed` antes que suas rotas entrem em vigor e, após a criação de uma rota, pode levar alguns minutos até que a conectividade esteja efetivamente disponível.",
+    "original_description": "Adds a route to a VPC's route table.\n\nTo let two peered VPCs reach each other, create one route on each VPC with the destinations crossed: on each side set `peering_id` to the VPC peering and `cidr_destination` to the CIDR of a subnet in the other VPC.\n\nThe peering must be in status `completed` before its routes take effect, and after a route is created it can take a few minutes before connectivity is actually available.",
     "command": "# A route points to exactly one target: either a port or a VPC peering.\n\n# Route through a port.\nresource \"mgc_network_vpcs_route\" \"through_port\" {\n  vpc_id           = \"your-vpc-id\"\n  port_id          = \"your-port-id\"\n  cidr_destination = \"xxx.xxx.xxx.xxx/xx\"\n  description      = \"Route example\"\n}\n\n# Route through a VPC peering.\nresource \"mgc_network_vpcs_peering\" \"peering\" {\n  name             = \"peering_name\"\n  description      = \"peering_description\"\n  requester_vpc_id = mgc_network_vpcs.requester.id\n  accepter_vpc_id  = mgc_network_vpcs.accepter.id\n}\n\nresource \"mgc_network_vpcs_route\" \"route_r\" {\n  vpc_id           = mgc_network_vpcs.requester.id\n  peering_id       = mgc_network_vpcs_peering.peering.id\n  cidr_destination = mgc_network_vpcs_subnets.subnet_accepter.cidr_block\n  description      = \"Route vpcs peering requester\"\n}\n\nresource \"mgc_network_vpcs_route\" \"route_a\" {\n  vpc_id           = mgc_network_vpcs.accepter.id\n  peering_id       = mgc_network_vpcs_peering.peering.id\n  cidr_destination = mgc_network_vpcs_subnets.subnet_requester.cidr_block\n  description      = \"Route vpcs peering accepter\"\n}",
     "attributes": [
       {
@@ -12164,6 +12388,8 @@
     "import": "terraform import mgc_network_vpcs_route.example vpc_id,route_id"
   },
   "resource.network_vpcs_subnets": {
+    "description": "Rede VPC Sub-rede",
+    "original_description": "Network VPC Subnet",
     "command": "resource \"mgc_network_vpcs_subnets\" \"example\" {\n  cidr_block      = \"10.0.0.0/16\"  \n  description     = \"Example Subnet\"\n  dns_nameservers = [\"8.8.8.8\", \"8.8.4.4\"] \n  ip_version      = \"IPv4\"  \n  name            = \"example-subnet\"  \n  subnetpool_id   = \"subnetpool-12345\" \n  vpc_id          = mgc_network_vpcs.example.id  \n}",
     "attributes": [
       {
@@ -12251,6 +12477,8 @@
     "import": "terraform import mgc_network_vpcs_subnets.example 123"
   },
   "resource.object_storage_buckets": {
+    "description": "Um bucket de armazenamento de objetos.",
+    "original_description": "An object storage bucket.",
     "command": "resource \"mgc_object_storage_buckets\" \"basic\" {\n  bucket     = \"example-basic-bucket\"\n  versioning = true\n}\n\nresource \"mgc_object_storage_buckets\" \"locked\" {\n  bucket = \"example-locked-bucket\"\n  versioning = true # required for lock\n  lock   = true\n}\n\nresource \"mgc_object_storage_buckets\" \"cors\" {\n  bucket = \"example-cors-bucket\"\n\n  cors = {\n    allowed_methods = [\"GET\", \"HEAD\"]\n    allowed_origins = [\"https://app.example.com\", \"https://admin.example.com\"]\n    allowed_headers = [\"Authorization\", \"Content-Type\"]\n    expose_headers  = [\"ETag\"]\n    max_age_seconds = 600\n  }\n}",
     "attributes": [
       {
@@ -12366,6 +12594,8 @@
     ]
   },
   "resource.object_storage_objects": {
+    "description": "Um objeto de armazenamento de objetos.",
+    "original_description": "An object storage object.",
     "command": "resource \"mgc_object_storage_objects\" \"from_file\" {\n  bucket = mgc_object_storage_buckets.my_bucket.bucket\n  key    = \"path/to/file.txt\"\n  source = \"./file.txt\"\n}\n\nresource \"mgc_object_storage_objects\" \"inline\" {\n  bucket  = mgc_object_storage_buckets.my_bucket.bucket\n  key     = \"hello.txt\"\n  content = \"Hello, World!\"\n}",
     "attributes": [
       {
@@ -12453,6 +12683,8 @@
     "import": "terraform import mgc_object_storage_objects.object bucket_name/object_key"
   },
   "resource.ssh_keys": {
+    "description": "Adicione uma nova chave SSH à sua conta",
+    "original_description": "Add a new SSH key to your account",
     "command": "resource \"mgc_ssh_keys\" \"my_key\" {\n  provider = mgc.nordeste\n  name = \"my_new_key\"\n  key = \"ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIP+E3U/DpNagT79ueF+xQn9dNFUKheopjx/kIBC1qQM3\"\n}",
     "attributes": [
       {
@@ -12486,6 +12718,8 @@
     "import": "terraform import mgc_ssh_keys.my_key 123"
   },
   "resource.tag": {
+    "description": "Tag para organizar recursos na nuvem. As tags são globais, sem região específica. Para marcar um recurso com uma tag, crie também um `mgc_tag_value` e um `mgc_tag_attachment`.",
+    "original_description": "Tag to organize cloud resources. Tags are global, with no region. To tag a resource, also create a `mgc_tag_value` and a `mgc_tag_attachment`.",
     "command": "resource \"mgc_tag\" \"environment\" {\n  name        = \"environment\"\n  description = \"Group resources by environment\"\n  color       = \"0086ff\"\n  kinds       = [\"finops\"]\n}",
     "attributes": [
       {
@@ -12555,6 +12789,8 @@
     "import": "# Tags are imported by name, which is also their id.\nterraform import mgc_tag.environment environment"
   },
   "resource.tag_attachment": {
+    "description": "Tags de um recurso na nuvem. **Autoritativas**: as tags atribuídas fora do Terraform são removidas na próxima aplicação. Gerencie cada recurso em apenas uma configuração. Se o recurso já tiver tags, importe-o em vez de criá-lo.",
+    "original_description": "Tags of a cloud resource. **Authoritative**: tags attached outside Terraform are removed on the next apply. Manage each resource in one configuration only. If the resource already has tags, import it instead of creating it.",
     "command": "resource \"mgc_tag\" \"environment\" {\n  name  = \"environment\"\n  kinds = [\"finops\"]\n}\n\nresource \"mgc_tag_value\" \"production\" {\n  tag_name = mgc_tag.environment.name\n  name     = \"production\"\n}\n\nresource \"mgc_network_vpcs\" \"main\" {\n  name = \"vpc-example\"\n}\n\nresource \"mgc_tag_attachment\" \"vpc\" {\n  resource_id = mgc_network_vpcs.main.id\n\n  # The parentheses turn the key into an expression.\n  tags = {\n    (mgc_tag.environment.name) = mgc_tag_value.production.name\n  }\n}",
     "attributes": [
       {
@@ -12606,6 +12842,8 @@
     "import": "# Attachments are imported by the id of the tagged resource, and the import\n# brings in every tag the resource carries.\nterraform import mgc_tag_attachment.vpc d4138294-2cc6-4c39-afcc-54ebadf0f9db"
   },
   "resource.tag_value": {
+    "description": "Valor de uma tag, como `production` para a tag `environment`. Um recurso possui um valor por tag. Um valor associado a um recurso não pode ser excluído: primeiro, desassocie-o em uma aplicação separada.",
+    "original_description": "Value of a tag, such as `production` for the tag `environment`. A resource carries one value per tag. A value attached to a resource cannot be deleted: detach it first, in a separate apply.",
     "command": "resource \"mgc_tag\" \"environment\" {\n  name  = \"environment\"\n  kinds = [\"finops\"]\n}\n\nresource \"mgc_tag_value\" \"production\" {\n  tag_name    = mgc_tag.environment.name\n  name        = \"production\"\n  description = \"Resources of the production environment\"\n}",
     "attributes": [
       {
@@ -12666,6 +12904,8 @@
     "import": "# Tag values are imported as <tag_name>,<value_name>.\nterraform import mgc_tag_value.production environment,production"
   },
   "resource.virtual_machine_instances": {
+    "description": "Gerencia uma instância de máquina virtual. `machine_type` e `image` aceitam nomes, não IDs, e `user_data` deve estar codificado em base64; defina `snapshot_id` em vez de `image` para restaurar a partir de um snapshot da VM. `name` e `machine_type` podem ser alterados no próprio momento; alterar `image`, `ssh_key_name`, `user_data`, `availability_zone` ou `vpc_id` força uma substituição, e a aplicação aguarda até que o status da instância seja `completed`.",
+    "original_description": "Manages a virtual machine instance. `machine_type` and `image` expect names, not IDs, and `user_data` must be base64-encoded; set `snapshot_id` instead of `image` to restore from a VM snapshot. `name` and `machine_type` can be changed in place, changing `image`, `ssh_key_name`, `user_data`, `availability_zone` or `vpc_id` forces a replacement, and apply waits until the instance status is `completed`.",
     "command": "resource \"mgc_virtual_machine_instances\" \"basic_instance\" {\n  name         = \"basic-instance-name\"\n  machine_type = \"BV1-1-40\"\n  image        = \"cloud-ubuntu-24.04 LTS\"\n  ssh_key_name = \"your-ssh-key-name\"\n}\n\nresource \"mgc_virtual_machine_instances\" \"instance_with_az\" {\n  name              = \"instance-with-az\"\n  availability_zone = \"br-ne1-a\"\n  machine_type      = \"BV4-8-100\"\n  image             = \"cloud-ubuntu-24.04 LTS\"\n  ssh_key_name      = \"your-ssh-key-name\"\n}\n\nresource \"mgc_virtual_machine_instances\" \"instance_with_userdata\" {\n  name         = \"instance-with-userdata\"\n  machine_type = \"BV4-8-100\"\n  image        = \"cloud-ubuntu-24.04 LTS\"\n  ssh_key_name = \"your-ssh-key-name\"\n  user_data    = base64encode(\"#!/bin/bash\\necho 'Hello, World!'\")\n}\n\nresource \"mgc_virtual_machine_instances\" \"instance_with_windows\" {\n  name         = \"instance-with-windows\"\n  machine_type = \"BV4-8-100\"\n  image        = \"windows-server-2022\"\n}\n\nresource \"mgc_virtual_machine_instances\" \"instance_with_public_ipv4\" {\n  name                 = \"instance-with-public-ipv4\"\n  machine_type         = \"BV2-4-10\"\n  image                = \"cloud-ubuntu-24.04 LTS\"\n  ssh_key_name         = \"your-ssh-key-name\"\n  allocate_public_ipv4 = true\n}\n\nresource \"mgc_virtual_machine_instances\" \"instance_with_security_groups\" {\n  name                     = \"instance-with-security-groups\"\n  machine_type             = \"BV2-4-10\"\n  image                    = \"cloud-ubuntu-24.04 LTS\"\n  ssh_key_name             = \"your-ssh-key-name\"\n  creation_security_groups = [mgc_network_security_groups.security_group.id]\n}\n\nresource \"mgc_virtual_machine_instances\" \"instance_with_security_groups_and_public_ipv4\" {\n  name                     = \"instance_with_security_groups_and_public_ipv4\"\n  machine_type             = \"BV2-4-10\"\n  image                    = \"cloud-ubuntu-24.04 LTS\"\n  ssh_key_name             = \"your-ssh-key-name\"\n  allocate_public_ipv4     = true\n  creation_security_groups = [mgc_network_security_groups.security_group.id]\n}\n\nresource \"mgc_virtual_machine_instances\" \"instance_with_subnet\" {\n  name         = \"instance-with-subnet\"\n  machine_type = \"BV2-4-10\"\n  image        = \"cloud-ubuntu-24.04 LTS\"\n  ssh_key_name = \"your-ssh-key-name\"\n\n  # The subnet must belong to the same VPC as the instance, and can only be\n  # chosen at creation: changing it replaces the instance.\n  creation_subnets = [mgc_network_vpcs_subnets.subnet.id]\n  vpc_id = mgc_network_vpc.vpc.id\n\n}",
     "attributes": [
       {
@@ -12890,6 +13130,8 @@
     "import": "terraform import mgc_virtual_machine_instances.basic_instance 123"
   },
   "resource.virtual_machine_interface_attach": {
+    "description": "Anexa uma interface de rede a uma instância de VM.",
+    "original_description": "Attaches a network interface to a VM instance.",
     "command": "resource \"mgc_virtual_machine_interface_attach\" \"attach_vm\" {\n  instance_id  = mgc_virtual_machine_instances.your_instance.id\n  interface_id = mgc_network_vpcs_interfaces.your_interface.id\n}",
     "attributes": [
       {
@@ -12913,6 +13155,8 @@
     ]
   },
   "resource.virtual_machine_snapshots": {
+    "description": "Gerencia um snapshot de uma instância de máquina virtual. Defina `virtual_machine_id` como o ID de um recurso `mgc_virtual_machine_instances` e atribua um `name` ao snapshot. O ID do snapshot pode então ser usado como `snapshot_id` em `mgc_virtual_machine_instances` para restaurá-lo.",
+    "original_description": "Manages a snapshot of a virtual machine instance. Set `virtual_machine_id` to the ID of a `mgc_virtual_machine_instances` resource and give the snapshot a `name`. The snapshot ID can then be used as `snapshot_id` in `mgc_virtual_machine_instances` to restore it.",
     "command": "resource \"mgc_virtual_machine_snapshots\" \"basic_snapshot\" {\n  name = \"basic-snapshot\"\n  virtual_machine_id = \"a132d346-cfe9-4f0e-bf88-4688437ee8fe\"\n}",
     "attributes": [
       {
