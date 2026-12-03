@@ -3,12 +3,12 @@
 page_title: "mgc_kubernetes_cluster Resource - terraform-provider-mgc"
 subcategory: "Kubernetes"
 description: |-
-  Kubernetes cluster resource in MGC
+  Manages a Kubernetes cluster. Only name is required (lowercase letters, digits and -, at most 63 characters); changing name, or a configured subnet_ids, cluster_ipv4_cidr or services_ipv4_cidr, forces a new cluster, while changing version (format vX.Y.Z) upgrades it in place. Apply waits until the cluster reaches the running or provisioned state.
 ---
 
 # mgc_kubernetes_cluster (Resource)
 
-Kubernetes cluster resource in MGC
+Manages a Kubernetes cluster. Only `name` is required (lowercase letters, digits and `-`, at most 63 characters); changing `name`, or a configured `subnet_ids`, `cluster_ipv4_cidr` or `services_ipv4_cidr`, forces a new cluster, while changing `version` (format `vX.Y.Z`) upgrades it in place. Apply waits until the cluster reaches the `running` or `provisioned` state.
 
 ## Example Usage
 

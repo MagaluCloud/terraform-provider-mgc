@@ -98,6 +98,10 @@ type bsVolumesResourceModel struct {
 func (r *bsVolumes) Schema(_ context.Context, _ resource.SchemaRequest, resp *resource.SchemaResponse) {
 	resp.Schema = schema.Schema{
 		Description: "Block storage volumes are storage devices that can be attached to virtual machines. They are used to store data and can be detached and attached to other virtual machines.",
+		MarkdownDescription: "Manages a block storage volume: `name`, `size` (in GB) and `type` are required, " +
+			"and `type` expects the volume type name, not its ID. Changing `snapshot_id` (the ID of a block storage " +
+			"snapshot to create the volume from) or `availability_zone` forces a replacement. " +
+			"Apply waits until the volume status is `completed`.",
 		Attributes: map[string]schema.Attribute{
 			"id": schema.StringAttribute{
 				Description: "The unique identifier of the volume.",

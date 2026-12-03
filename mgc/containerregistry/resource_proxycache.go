@@ -56,6 +56,9 @@ func (pc *ProxyCacheResource) Configure(ctx context.Context, req resource.Config
 func (pc *ProxyCacheResource) Schema(_ context.Context, _ resource.SchemaRequest, resp *resource.SchemaResponse) {
 	resp.Schema = schema.Schema{
 		Description: "Manages the proxy cache",
+		MarkdownDescription: "Manages a container registry proxy cache. `name` (4 to 63 characters), `provider_name` and `url` are required; " +
+			"`access_key` and `access_secret` are optional credentials for the proxied registry. " +
+			"Changing `provider_name` forces a replacement; the other fields are updated in place.",
 		Attributes: map[string]schema.Attribute{
 			"id": schema.StringAttribute{
 				Description: "Unique identifier for the proxy cache",

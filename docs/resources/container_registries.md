@@ -3,12 +3,12 @@
 page_title: "mgc_container_registries Resource - terraform-provider-mgc"
 subcategory: "Container Registry"
 description: |-
-  Manages a Container Registry
+  Manages a container registry. name is required and proxy_cache_id is optional; proxy_cache_id takes the id of a mgc_container_registry_proxy_cache, not its name. The registry cannot be updated in place: changing name or proxy_cache_id forces a replacement.
 ---
 
 # mgc_container_registries (Resource)
 
-Manages a Container Registry
+Manages a container registry. `name` is required and `proxy_cache_id` is optional; `proxy_cache_id` takes the `id` of a `mgc_container_registry_proxy_cache`, not its name. The registry cannot be updated in place: changing `name` or `proxy_cache_id` forces a replacement.
 
 ## Example Usage
 

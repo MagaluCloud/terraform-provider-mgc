@@ -51,6 +51,9 @@ func (r *NetworkSecurityGroupsResource) Configure(ctx context.Context, req resou
 func (r *NetworkSecurityGroupsResource) Schema(_ context.Context, _ resource.SchemaRequest, resp *resource.SchemaResponse) {
 	resp.Schema = schema.Schema{
 		Description: "Network Security Group",
+		MarkdownDescription: "Manages a network security group. Only `name` is required; set `disable_default_rules` to `true` " +
+			"to create the group without the default rules. Changing any argument forces a replacement; " +
+			"add rules with `mgc_network_security_groups_rules`.",
 		Attributes: map[string]schema.Attribute{
 			"id": schema.StringAttribute{
 				Description: "The ID of the Security Group",

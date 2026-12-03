@@ -69,6 +69,9 @@ func (r *DBaaSInstanceSnapshotResource) Configure(ctx context.Context, req resou
 func (r *DBaaSInstanceSnapshotResource) Schema(_ context.Context, _ resource.SchemaRequest, resp *resource.SchemaResponse) {
 	resp.Schema = schema.Schema{
 		Description: "Manages a DBaaS instance snapshot",
+		MarkdownDescription: "Manages a snapshot of a DBaaS instance. Set `instance_id` to the ID of a " +
+			"`mgc_dbaas_instances` resource and fill in `name` and `description`, all required; " +
+			"changing any of them forces a new snapshot. Apply waits until the snapshot is `AVAILABLE`.",
 		Attributes: map[string]schema.Attribute{
 			"id": schema.StringAttribute{
 				Description: "Unique identifier for the snapshot",

@@ -53,6 +53,10 @@ func (r *VolumeAttach) Configure(ctx context.Context, req resource.ConfigureRequ
 func (r *VolumeAttach) Schema(ctx context.Context, req resource.SchemaRequest, resp *resource.SchemaResponse) {
 	resp.Schema = schema.Schema{
 		Description: "A block storage volume attachment.",
+		MarkdownDescription: "Manages the attachment of a block storage volume to a virtual machine. " +
+			"Set `block_storage_id` to the ID of a `mgc_block_storage_volumes` resource and `virtual_machine_id` " +
+			"to the ID of a `mgc_virtual_machine_instances` resource; changing either one replaces the attachment. " +
+			"Apply polls the volume until its status is `completed` (up to 5 minutes).",
 		Attributes: map[string]schema.Attribute{
 			"block_storage_id": schema.StringAttribute{
 				Description: "The ID of the block storage volume to attach.",

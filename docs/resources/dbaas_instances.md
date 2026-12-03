@@ -3,12 +3,12 @@
 page_title: "mgc_dbaas_instances Resource - terraform-provider-mgc"
 subcategory: "Database"
 description: |-
-  Manages a DBaaS (Database-as-a-Service) instance
+  To manage a DBaaS instance you should set engine_name to mysql or postgresql and the version in engine_version. instance_type expects the instance type name (e.g. DP2-8-40), not its ID.
 ---
 
 # mgc_dbaas_instances (Resource)
 
-Manages a DBaaS (Database-as-a-Service) instance
+To manage a DBaaS instance you should set `engine_name` to `mysql` or `postgresql` and the version in `engine_version`. `instance_type` expects the instance type name (e.g. `DP2-8-40`), not its ID.
 
 ## Example Usage
 

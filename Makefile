@@ -36,7 +36,7 @@ NC     := \033[0m # No Color
 # Declare all targets as phony
 .PHONY: help update-subcategory check-example-usage check-empty-subcategory generate-docs \
         tf-docs-setup tf-gen-docs go-fmt go-vet go-test build before-commit debug clean all \
-        gen-commands-json
+        gen-commands-json check-description-drift
 
 install:
 	@export GOBIN=${PWD}/bin
@@ -140,8 +140,17 @@ build: ## Build the provider
 	@echo -e "$(GREEN)Building the provider...$(NC)"
 	@goreleaser release --snapshot --clean --config "release.yaml" --skip "sign"
 
-before-commit: go-test go-fmt spell-check-docs generate-docs check-example-usage check-empty-subcategory gen-commands-json ## Run all checks before committing code
+before-commit: go-test go-fmt spell-check-docs generate-docs check-description-drift check-example-usage check-empty-subcategory gen-commands-json ## Run all checks before committing code
 	@echo -e "$(GREEN)All pre-commit checks passed!$(NC)"
+
+check-description-drift: ## Check that resources whose schema changed also had their description updated
+	@echo -e "$(GREEN)Checking description drift...$(NC)"
+	@if ! drift=$$(bash scripts/check_description_drift.sh); then \
+		echo -e "$(RED)Error: schema changed, description did not:$(NC)"; \
+		echo "$$drift"; \
+		echo -e "$(RED)Update the resource's MarkdownDescription: it is shown on docs.magalu.cloud.$(NC)"; \
+		exit 1; \
+	fi
 
 debug: ## Run the provider in debug mode
 	@echo -e "$(GREEN)Running in debug mode...$(NC)"

@@ -3,12 +3,12 @@
 page_title: "mgc_dbaas_parameters Resource - terraform-provider-mgc"
 subcategory: "Database"
 description: |-
-  Manages a DBaaS parameter
+  Manages a single parameter inside a DBaaS parameter group. Set parameter_group_id to the ID of a mgc_dbaas_parameter_groups resource; changing it or name forces a new parameter. value accepts a string, bool or number and can be updated in place.
 ---
 
 # mgc_dbaas_parameters (Resource)
 
-Manages a DBaaS parameter
+Manages a single parameter inside a DBaaS parameter group. Set `parameter_group_id` to the ID of a `mgc_dbaas_parameter_groups` resource; changing it or `name` forces a new parameter. `value` accepts a string, bool or number and can be updated in place.
 
 ## Example Usage
 

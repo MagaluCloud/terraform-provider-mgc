@@ -3,12 +3,12 @@
 page_title: "mgc_container_registry_member Resource - terraform-provider-mgc"
 subcategory: "Container Registry"
 description: |-
-  Manages the membership of a user in a Container Registry.
+  Manages the membership of a user in a container registry. Set registry_id to the id of a mgc_container_registries and user_id to the id of a mgc_container_registry_user; changing either forces a replacement. role is optional and is updated in place.
 ---
 
 # mgc_container_registry_member (Resource)
 
-Manages the membership of a user in a Container Registry.
+Manages the membership of a user in a container registry. Set `registry_id` to the `id` of a `mgc_container_registries` and `user_id` to the `id` of a `mgc_container_registry_user`; changing either forces a replacement. `role` is optional and is updated in place.
 
 ## Example Usage
 

@@ -3,12 +3,12 @@
 page_title: "mgc_network_security_groups_attach Resource - terraform-provider-mgc"
 subcategory: "Network"
 description: |-
-  Network Security Group Attach
+  Attaches a security group to a network interface. Both security_group_id and interface_id are required, and interface_id takes a network interface ID, such as the id of mgc_network_vpcs_interfaces or the network_interface_id of a VM. Changing either one forces a replacement.
 ---
 
 # mgc_network_security_groups_attach (Resource)
 
-Network Security Group Attach
+Attaches a security group to a network interface. Both `security_group_id` and `interface_id` are required, and `interface_id` takes a network interface ID, such as the `id` of `mgc_network_vpcs_interfaces` or the `network_interface_id` of a VM. Changing either one forces a replacement.
 
 ## Example Usage
 

@@ -3,12 +3,12 @@
 page_title: "mgc_dbaas_replicas Resource - terraform-provider-mgc"
 subcategory: "Database"
 description: |-
-  Manages a DBaaS replica
+  Manages a read replica of a DBaaS instance. Set source_id to the ID of the source mgc_dbaas_instances resource; changing source_id or name forces a new replica. instance_type is optional and expects the instance type name (e.g. DP2-16-40), not its ID, and apply waits until the replica is ACTIVE.
 ---
 
 # mgc_dbaas_replicas (Resource)
 
-Manages a DBaaS replica
+Manages a read replica of a DBaaS instance. Set `source_id` to the ID of the source `mgc_dbaas_instances` resource; changing `source_id` or `name` forces a new replica. `instance_type` is optional and expects the instance type name (e.g. `DP2-16-40`), not its ID, and apply waits until the replica is `ACTIVE`.
 
 ## Example Usage
 

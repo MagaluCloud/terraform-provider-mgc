@@ -53,6 +53,9 @@ func (r *DBaaSParameterGroupsResource) Configure(ctx context.Context, req resour
 func (r *DBaaSParameterGroupsResource) Schema(_ context.Context, _ resource.SchemaRequest, resp *resource.SchemaResponse) {
 	resp.Schema = schema.Schema{
 		Description: "Manages a DBaaS parameters groups",
+		MarkdownDescription: "Manages a DBaaS parameter group. `engine_name` (e.g. `mysql`) and `engine_version` are required, " +
+			"must match an available DBaaS engine, and changing either forces a new group. " +
+			"`name` is required and `description` is optional; both can be updated in place.",
 		Attributes: map[string]schema.Attribute{
 			"id": schema.StringAttribute{
 				Description: "Unique identifier for the parameters group",

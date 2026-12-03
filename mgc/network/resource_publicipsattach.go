@@ -47,6 +47,9 @@ func (r *NetworkPublicIPAttachResource) Configure(ctx context.Context, req resou
 func (r *NetworkPublicIPAttachResource) Schema(_ context.Context, _ resource.SchemaRequest, resp *resource.SchemaResponse) {
 	resp.Schema = schema.Schema{
 		Description: "Network Public IP Attach",
+		MarkdownDescription: "Attaches a public IP to a network interface. Both `public_ip_id` (the `id` of " +
+			"`mgc_network_public_ips`) and `interface_id` (a network interface ID, such as the `id` of " +
+			"`mgc_network_vpcs_interfaces`) are required. Changing either one forces a replacement.",
 		Attributes: map[string]schema.Attribute{
 			"interface_id": schema.StringAttribute{
 				Description: "Interface ID",

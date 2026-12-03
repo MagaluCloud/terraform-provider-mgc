@@ -3,12 +3,12 @@
 page_title: "mgc_container_registry_user Resource - terraform-provider-mgc"
 subcategory: "Container Registry"
 description: |-
-  Provisions the authenticated caller as a Container Registry user. The identity is resolved automatically from the API Key/Token.
+  Manages the Container Registry user of the authenticated caller. This resource takes no arguments: the identity comes from the API Key/Token configured in the provider. Use its id as user_id in mgc_container_registry_member.
 ---
 
 # mgc_container_registry_user (Resource)
 
-Provisions the authenticated caller as a Container Registry user. The identity is resolved automatically from the API Key/Token.
+Manages the Container Registry user of the authenticated caller. This resource takes no arguments: the identity comes from the API Key/Token configured in the provider. Use its `id` as `user_id` in `mgc_container_registry_member`.
 
 ## Example Usage
 

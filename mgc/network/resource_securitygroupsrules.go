@@ -41,6 +41,10 @@ func NewNetworkSecurityGroupsRulesResource() resource.Resource {
 func (r *NetworkSecurityGroupsRulesResource) Schema(_ context.Context, _ resource.SchemaRequest, resp *resource.SchemaResponse) {
 	resp.Schema = schema.Schema{
 		Description: "Network Security Group Rule",
+		MarkdownDescription: "Manages a security group rule. `security_group_id`, `direction` (`ingress` or `egress`) and " +
+			"`ethertype` (`IPv4` or `IPv6`) are required; `protocol` accepts `tcp`, `udp`, `icmp` or `icmpv6`, " +
+			"`port_range_min` and `port_range_max` must be between 1 and 65535, and `remote_ip_prefix` takes a CIDR. " +
+			"Changing any argument forces a replacement.",
 		Attributes: map[string]schema.Attribute{
 			"id": schema.StringAttribute{
 				Description: "The ID of the security group rule",

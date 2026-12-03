@@ -118,6 +118,9 @@ func (r *DBaaSInstanceResource) Configure(ctx context.Context, req resource.Conf
 func (r *DBaaSInstanceResource) Schema(_ context.Context, _ resource.SchemaRequest, resp *resource.SchemaResponse) {
 	resp.Schema = schema.Schema{
 		Description: "Manages a DBaaS (Database-as-a-Service) instance",
+		MarkdownDescription: "To manage a DBaaS instance you should set `engine_name` to `mysql` or `postgresql` " +
+			"and the version in `engine_version`. `instance_type` expects the instance type name " +
+			"(e.g. `DP2-8-40`), not its ID.",
 		Attributes: map[string]schema.Attribute{
 			"id": schema.StringAttribute{
 				Description: "Unique identifier for the DBaaS instance. Generated automatically on creation.",

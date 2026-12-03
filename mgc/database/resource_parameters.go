@@ -48,6 +48,9 @@ func (r *DBaaSParameterResource) Configure(ctx context.Context, req resource.Con
 func (r *DBaaSParameterResource) Schema(_ context.Context, _ resource.SchemaRequest, resp *resource.SchemaResponse) {
 	resp.Schema = schema.Schema{
 		Description: "Manages a DBaaS parameter",
+		MarkdownDescription: "Manages a single parameter inside a DBaaS parameter group. Set `parameter_group_id` to the ID " +
+			"of a `mgc_dbaas_parameter_groups` resource; changing it or `name` forces a new parameter. " +
+			"`value` accepts a string, bool or number and can be updated in place.",
 		Attributes: map[string]schema.Attribute{
 			"id": schema.StringAttribute{
 				Description: "Unique identifier for the parameter",

@@ -3,12 +3,12 @@
 page_title: "mgc_kubernetes_nodepool Resource - terraform-provider-mgc"
 subcategory: "Kubernetes"
 description: |-
-  An array representing a set of nodes within a Kubernetes cluster.
+  Manages a node pool in a Kubernetes cluster. cluster_id takes the id of an mgc_kubernetes_cluster, and flavor_name, name and replicas are required; replicas only sets the initial size, and later changes to it are ignored. Changing cluster_id, name, labels, taints, max_pods_per_node or a configured subnet_ids forces a new node pool, and apply waits until the node pool is Running.
 ---
 
 # mgc_kubernetes_nodepool (Resource)
 
-An array representing a set of nodes within a Kubernetes cluster.
+Manages a node pool in a Kubernetes cluster. `cluster_id` takes the `id` of an `mgc_kubernetes_cluster`, and `flavor_name`, `name` and `replicas` are required; `replicas` only sets the initial size, and later changes to it are ignored. Changing `cluster_id`, `name`, `labels`, `taints`, `max_pods_per_node` or a configured `subnet_ids` forces a new node pool, and apply waits until the node pool is `Running`.
 
 ## Example Usage
 
