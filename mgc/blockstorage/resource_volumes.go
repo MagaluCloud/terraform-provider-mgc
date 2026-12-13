@@ -168,6 +168,10 @@ func (r *bsVolumes) Read(ctx context.Context, req resource.ReadRequest, resp *re
 	if err != nil {
 		var httpErr *clientSDK.HTTPError
 		if errors.As(err, &httpErr) && httpErr.StatusCode == http.StatusNotFound {
+			resp.Diagnostics.AddWarning(
+				"Volume not found, dropping it from the state",
+				fmt.Sprintf("The API returned 404 for volume %s, so it is being dropped from the state. If the volume still exists, check the region and the credentials of the provider before you apply.", plan.ID.ValueString()),
+			)
 			resp.State.RemoveResource(ctx)
 			return
 		}

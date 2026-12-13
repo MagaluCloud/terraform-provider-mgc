@@ -42,40 +42,56 @@ func volumeReadState(t *testing.T, r *bsVolumes, id string) tfsdk.State {
 	return state
 }
 
-func TestBsVolumesResource_Read_NotFoundRemovesState(t *testing.T) {
+func TestBsVolumesResource_Read(t *testing.T) {
 	t.Parallel()
 
-	mockSvc := &mockVolumeService{}
-	mockSvc.On("Get", mock.Anything, "vol-gone", mock.Anything).Return(nil, &clientSDK.HTTPError{
-		StatusCode: http.StatusNotFound,
-		Status:     "404 Not Found",
-		Body:       []byte(`{"error":"not found"}`),
-		Response:   &http.Response{Header: http.Header{}},
-	})
+	tests := []struct {
+		name          string
+		inputID       string
+		sdkError      error
+		wantError     bool
+		wantWarning   bool
+		wantStateNull bool
+	}{
+		{
+			name:    "404 removes the resource from the state",
+			inputID: "vol-gone",
+			sdkError: &clientSDK.HTTPError{
+				StatusCode: http.StatusNotFound,
+				Status:     "404 Not Found",
+				Body:       []byte(`{"error":"not found"}`),
+				Response:   &http.Response{Header: http.Header{}},
+			},
+			wantWarning:   true,
+			wantStateNull: true,
+		},
+		{
+			name:      "other errors keep the resource in the state",
+			inputID:   "vol-err",
+			sdkError:  errors.New("api error"),
+			wantError: true,
+		},
+	}
 
-	r := &bsVolumes{bsVolumes: mockSvc}
-	state := volumeReadState(t, r, "vol-gone")
-	resp := &resource.ReadResponse{State: state}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+			ctx := context.Background()
 
-	r.Read(context.Background(), resource.ReadRequest{State: state}, resp)
+			mockSvc := &mockVolumeService{}
+			mockSvc.On("Get", ctx, tt.inputID, []string{storageSDK.VolumeTypeExpand}).
+				Return(nil, tt.sdkError)
 
-	require.False(t, resp.Diagnostics.HasError(), "%v", resp.Diagnostics)
-	assert.True(t, resp.State.Raw.IsNull())
-	mockSvc.AssertExpectations(t)
-}
+			r := &bsVolumes{bsVolumes: mockSvc}
+			state := volumeReadState(t, r, tt.inputID)
+			resp := &resource.ReadResponse{State: state}
 
-func TestBsVolumesResource_Read_OtherErrorsKeepState(t *testing.T) {
-	t.Parallel()
+			r.Read(ctx, resource.ReadRequest{State: state}, resp)
 
-	mockSvc := &mockVolumeService{}
-	mockSvc.On("Get", mock.Anything, "vol-err", mock.Anything).Return(nil, errors.New("api error"))
-
-	r := &bsVolumes{bsVolumes: mockSvc}
-	state := volumeReadState(t, r, "vol-err")
-	resp := &resource.ReadResponse{State: state}
-
-	r.Read(context.Background(), resource.ReadRequest{State: state}, resp)
-
-	require.True(t, resp.Diagnostics.HasError())
-	assert.False(t, resp.State.Raw.IsNull())
+			assert.Equal(t, tt.wantError, resp.Diagnostics.HasError(), "%v", resp.Diagnostics)
+			assert.Equal(t, tt.wantWarning, resp.Diagnostics.WarningsCount() > 0, "%v", resp.Diagnostics)
+			assert.Equal(t, tt.wantStateNull, resp.State.Raw.IsNull())
+			mockSvc.AssertExpectations(t)
+		})
+	}
 }
