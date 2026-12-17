@@ -47,7 +47,6 @@ func (r *NetworkSecurityGroupsAttachResource) Configure(ctx context.Context, req
 
 func (r *NetworkSecurityGroupsAttachResource) Schema(_ context.Context, _ resource.SchemaRequest, resp *resource.SchemaResponse) {
 	resp.Schema = schema.Schema{
-		Description: "Network Security Group Attach",
 		MarkdownDescription: "Attaches a security group to a network interface. Both `security_group_id` and `interface_id` " +
 			"are required, and `interface_id` takes a network interface ID, such as the `id` of `mgc_network_vpcs_interfaces` " +
 			"or the `network_interface_id` of a VM. Changing either one forces a replacement.",

@@ -84,7 +84,6 @@ func (r *NewNodePoolResource) ConfigValidators(_ context.Context) []resource.Con
 func (r *NewNodePoolResource) Schema(_ context.Context, req resource.SchemaRequest, resp *resource.SchemaResponse) {
 	azRegex := regexp.MustCompile(`^[a-z]{2}-[a-z]+[0-9]+-[a-z]$`)
 	resp.Schema = schema.Schema{
-		Description: "An array representing a set of nodes within a Kubernetes cluster.",
 		MarkdownDescription: "Manages a node pool in a Kubernetes cluster. `cluster_id` takes the `id` of an " +
 			"`mgc_kubernetes_cluster`, and `flavor_name`, `name` and `replicas` are required; `replicas` only sets the " +
 			"initial size, and later changes to it are ignored. Changing `cluster_id`, `name`, `labels`, `taints`, " +

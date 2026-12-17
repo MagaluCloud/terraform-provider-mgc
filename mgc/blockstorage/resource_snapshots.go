@@ -86,7 +86,6 @@ type bsSnapshotsResourceModel struct {
 
 func (r *bsSnapshots) Schema(_ context.Context, _ resource.SchemaRequest, resp *resource.SchemaResponse) {
 	resp.Schema = schema.Schema{
-		Description: "The block storage snapshots resource allows you to manage block storage snapshots in the Magalu Cloud.",
 		MarkdownDescription: "Manages a block storage snapshot. Set `volume_id` to the ID of the volume to snapshot, " +
 			"or `snapshot_source_id` to the ID of an existing snapshot; `type` accepts `instant` (default) or `object`. " +
 			"Changing anything other than `name` forces a replacement, and apply waits until the snapshot status is `completed`.",

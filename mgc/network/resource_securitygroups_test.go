@@ -133,7 +133,7 @@ func TestNetworkSecurityGroupsResource_Schema(t *testing.T) {
 	r.Schema(context.Background(), req, resp)
 
 	require.NotNil(t, resp.Schema)
-	assert.Equal(t, "Network Security Group", resp.Schema.Description)
+	assert.NotEmpty(t, resp.Schema.MarkdownDescription)
 
 	attrs := resp.Schema.Attributes
 	require.Contains(t, attrs, "id")

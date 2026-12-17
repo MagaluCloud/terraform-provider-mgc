@@ -46,7 +46,6 @@ func (r *ContainerRegistryResource) Configure(ctx context.Context, req resource.
 
 func (r *ContainerRegistryResource) Schema(_ context.Context, _ resource.SchemaRequest, resp *resource.SchemaResponse) {
 	resp.Schema = schema.Schema{
-		Description: "Manages a Container Registry",
 		MarkdownDescription: "Manages a container registry. `name` is required and `proxy_cache_id` is optional; " +
 			"`proxy_cache_id` takes the `id` of a `mgc_container_registry_proxy_cache`, not its name. " +
 			"The registry cannot be updated in place: changing `name` or `proxy_cache_id` forces a replacement.",
