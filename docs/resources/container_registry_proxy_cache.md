@@ -3,12 +3,12 @@
 page_title: "mgc_container_registry_proxy_cache Resource - terraform-provider-mgc"
 subcategory: "Container Registry"
 description: |-
-  Manages the proxy cache
+  Manages a container registry proxy cache. name (4 to 63 characters), provider_name and url are required; access_key and access_secret are optional credentials for the proxied registry. Changing provider_name forces a replacement; the other fields are updated in place.
 ---
 
 # mgc_container_registry_proxy_cache (Resource)
 
-Manages the proxy cache
+Manages a container registry proxy cache. `name` (4 to 63 characters), `provider_name` and `url` are required; `access_key` and `access_secret` are optional credentials for the proxied registry. Changing `provider_name` forces a replacement; the other fields are updated in place.
 
 ## Example Usage
 

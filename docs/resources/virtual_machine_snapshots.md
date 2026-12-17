@@ -3,12 +3,12 @@
 page_title: "mgc_virtual_machine_snapshots Resource - terraform-provider-mgc"
 subcategory: "Virtual Machine"
 description: |-
-  Operations with snapshots for instances.
+  Manages a snapshot of a virtual machine instance. Set virtual_machine_id to the ID of a mgc_virtual_machine_instances resource and give the snapshot a name. The snapshot ID can then be used as snapshot_id in mgc_virtual_machine_instances to restore it.
 ---
 
 # mgc_virtual_machine_snapshots (Resource)
 
-Operations with snapshots for instances.
+Manages a snapshot of a virtual machine instance. Set `virtual_machine_id` to the ID of a `mgc_virtual_machine_instances` resource and give the snapshot a `name`. The snapshot ID can then be used as `snapshot_id` in `mgc_virtual_machine_instances` to restore it.
 
 ## Example Usage
 

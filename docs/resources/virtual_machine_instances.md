@@ -3,12 +3,12 @@
 page_title: "mgc_virtual_machine_instances Resource - terraform-provider-mgc"
 subcategory: "Virtual Machine"
 description: |-
-  Manages virtual machine instances in Magalu Cloud.
+  Manages a virtual machine instance. machine_type and image expect names, not IDs, and user_data must be base64-encoded; set snapshot_id instead of image to restore from a VM snapshot. name and machine_type can be changed in place, changing image, ssh_key_name, user_data, availability_zone or vpc_id forces a replacement, and apply waits until the instance status is completed.
 ---
 
 # mgc_virtual_machine_instances (Resource)
 
-Manages virtual machine instances in Magalu Cloud.
+Manages a virtual machine instance. `machine_type` and `image` expect names, not IDs, and `user_data` must be base64-encoded; set `snapshot_id` instead of `image` to restore from a VM snapshot. `name` and `machine_type` can be changed in place, changing `image`, `ssh_key_name`, `user_data`, `availability_zone` or `vpc_id` forces a replacement, and apply waits until the instance status is `completed`.
 
 ## Example Usage
 

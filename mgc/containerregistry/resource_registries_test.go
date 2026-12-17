@@ -37,7 +37,7 @@ func TestContainerRegistryResource_Schema(t *testing.T) {
 	r.Schema(context.Background(), req, resp)
 
 	assert.NotNil(t, resp.Schema)
-	assert.NotEmpty(t, resp.Schema.Description)
+	assert.NotEmpty(t, resp.Schema.MarkdownDescription)
 	assert.Contains(t, resp.Schema.Attributes, "id")
 	assert.Contains(t, resp.Schema.Attributes, "name")
 	assert.Contains(t, resp.Schema.Attributes, "proxy_cache_id")

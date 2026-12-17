@@ -3,12 +3,12 @@
 page_title: "mgc_block_storage_volumes Resource - terraform-provider-mgc"
 subcategory: "Block Storage"
 description: |-
-  Block storage volumes are storage devices that can be attached to virtual machines. They are used to store data and can be detached and attached to other virtual machines.
+  Manages a block storage volume: name, size (in GB) and type are required, and type expects the volume type name, not its ID. Changing snapshot_id (the ID of a block storage snapshot to create the volume from) or availability_zone forces a replacement. Apply waits until the volume status is completed.
 ---
 
 # mgc_block_storage_volumes (Resource)
 
-Block storage volumes are storage devices that can be attached to virtual machines. They are used to store data and can be detached and attached to other virtual machines.
+Manages a block storage volume: `name`, `size` (in GB) and `type` are required, and `type` expects the volume type name, not its ID. Changing `snapshot_id` (the ID of a block storage snapshot to create the volume from) or `availability_zone` forces a replacement. Apply waits until the volume status is `completed`.
 
 ## Example Usage
 

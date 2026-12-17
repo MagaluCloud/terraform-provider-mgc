@@ -3,12 +3,12 @@
 page_title: "mgc_network_security_groups_rules Resource - terraform-provider-mgc"
 subcategory: "Network"
 description: |-
-  Network Security Group Rule
+  Manages a security group rule. security_group_id, direction (ingress or egress) and ethertype (IPv4 or IPv6) are required; protocol accepts tcp, udp, icmp or icmpv6, port_range_min and port_range_max must be between 1 and 65535, and remote_ip_prefix takes a CIDR. Changing any argument forces a replacement.
 ---
 
 # mgc_network_security_groups_rules (Resource)
 
-Network Security Group Rule
+Manages a security group rule. `security_group_id`, `direction` (`ingress` or `egress`) and `ethertype` (`IPv4` or `IPv6`) are required; `protocol` accepts `tcp`, `udp`, `icmp` or `icmpv6`, `port_range_min` and `port_range_max` must be between 1 and 65535, and `remote_ip_prefix` takes a CIDR. Changing any argument forces a replacement.
 
 ## Example Usage
 

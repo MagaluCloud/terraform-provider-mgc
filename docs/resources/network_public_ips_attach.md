@@ -3,12 +3,12 @@
 page_title: "mgc_network_public_ips_attach Resource - terraform-provider-mgc"
 subcategory: "Network"
 description: |-
-  Network Public IP Attach
+  Attaches a public IP to a network interface. Both public_ip_id (the id of mgc_network_public_ips) and interface_id (a network interface ID, such as the id of mgc_network_vpcs_interfaces) are required. Changing either one forces a replacement.
 ---
 
 # mgc_network_public_ips_attach (Resource)
 
-Network Public IP Attach
+Attaches a public IP to a network interface. Both `public_ip_id` (the `id` of `mgc_network_public_ips`) and `interface_id` (a network interface ID, such as the `id` of `mgc_network_vpcs_interfaces`) are required. Changing either one forces a replacement.
 
 ## Example Usage
 

@@ -27,9 +27,11 @@ type Attribute struct {
 }
 
 type Entry struct {
-	Command    *string     `json:"command"`
-	Attributes []Attribute `json:"attributes"`
-	Import     string      `json:"import,omitempty"`
+	Description         string      `json:"description,omitempty"`
+	OriginalDescription string      `json:"original_description,omitempty"`
+	Command             *string     `json:"command"`
+	Attributes          []Attribute `json:"attributes"`
+	Import              string      `json:"import,omitempty"`
 }
 
 type partialAttr struct {
@@ -75,6 +77,23 @@ func parseType(typeRaw string) string {
 		return mapped
 	}
 	return strings.ToLower(base)
+}
+
+func parseDescription(content string) string {
+	header := strings.Index(content, "\n# mgc_")
+	if header == -1 {
+		return ""
+	}
+	rest := content[header+3:]
+	lineEnd := strings.Index(rest, "\n")
+	if lineEnd == -1 {
+		return ""
+	}
+	rest = rest[lineEnd+1:]
+	if end := strings.Index(rest, "\n## "); end != -1 {
+		rest = rest[:end]
+	}
+	return strings.TrimSpace(rest)
 }
 
 func extractSection(content, header string, stops []string) string {
@@ -344,9 +363,12 @@ func processDir(dir, prefix string, output map[string]Entry) error {
 			return fmt.Errorf("reading %s: %w", path, err)
 		}
 		content := string(raw)
+		desc := parseDescription(content)
 		entry := Entry{
-			Command:    parseExample(content),
-			Attributes: parseSchema(content),
+			Description:         desc,
+			OriginalDescription: desc,
+			Command:             parseExample(content),
+			Attributes:          parseSchema(content),
 		}
 		if imp := parseImport(content); imp != "" {
 			entry.Import = imp
@@ -446,6 +468,15 @@ func prepareTranslations(output map[string]Entry, existing map[string]Entry) []s
 			existingAttrs = ee.Attributes
 		}
 		visitAttrs(entry.Attributes, existingAttrs)
+		if orig := entry.OriginalDescription; orig != "" {
+			old := existing[key]
+			if old.OriginalDescription == orig && old.Description != "" && old.Description != orig {
+				entry.Description = old.Description
+			} else if !seen[orig] {
+				seen[orig] = true
+				pending = append(pending, orig)
+			}
+		}
 		output[key] = entry
 	}
 	return pending
@@ -482,6 +513,9 @@ func applyTranslations(output map[string]Entry, translations map[string]string) 
 	for key := range output {
 		entry := output[key]
 		entry.Attributes = visitAttrs(entry.Attributes)
+		if t, ok := translations[entry.OriginalDescription]; ok {
+			entry.Description = t
+		}
 		output[key] = entry
 	}
 }

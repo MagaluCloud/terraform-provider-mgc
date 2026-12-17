@@ -3,12 +3,12 @@
 page_title: "mgc_network_security_groups Resource - terraform-provider-mgc"
 subcategory: "Network"
 description: |-
-  Network Security Group
+  Manages a network security group. Only name is required; set disable_default_rules to true to create the group without the default rules. Changing any argument forces a replacement; add rules with mgc_network_security_groups_rules.
 ---
 
 # mgc_network_security_groups (Resource)
 
-Network Security Group
+Manages a network security group. Only `name` is required; set `disable_default_rules` to `true` to create the group without the default rules. Changing any argument forces a replacement; add rules with `mgc_network_security_groups_rules`.
 
 ## Example Usage
 

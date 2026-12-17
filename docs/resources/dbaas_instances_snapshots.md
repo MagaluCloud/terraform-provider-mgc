@@ -3,12 +3,12 @@
 page_title: "mgc_dbaas_instances_snapshots Resource - terraform-provider-mgc"
 subcategory: "Database"
 description: |-
-  Manages a DBaaS instance snapshot
+  Manages a snapshot of a DBaaS instance. Set instance_id to the ID of a mgc_dbaas_instances resource and fill in name and description, all required; changing any of them forces a new snapshot. Apply waits until the snapshot is AVAILABLE.
 ---
 
 # mgc_dbaas_instances_snapshots (Resource)
 
-Manages a DBaaS instance snapshot
+Manages a snapshot of a DBaaS instance. Set `instance_id` to the ID of a `mgc_dbaas_instances` resource and fill in `name` and `description`, all required; changing any of them forces a new snapshot. Apply waits until the snapshot is `AVAILABLE`.
 
 ## Example Usage
 
