@@ -85,6 +85,7 @@ Optional:
 - `block_storage` (String) Custom endpoint for the Block Storage service.
 - `container_registry` (String) Custom endpoint for the Container Registry service.
 - `database` (String) Custom endpoint for the Database (DBaaS) service.
+- `dns` (String) Custom endpoint for the Managed DNS service.
 - `kubernetes` (String) Custom endpoint for the Kubernetes service.
 - `lbaas` (String) Custom endpoint for the Load Balancer as a Service (LBaaS).
 - `network` (String) Custom endpoint for the Network service.

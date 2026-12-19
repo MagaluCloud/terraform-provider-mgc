@@ -9,5 +9,6 @@
   "SSH Keys": ["ssh_keys.md"],
   "Availability Zones": ["availability_zones.md"],
   "Load Balancer": ["lbaas_*"],
-  "Tags": ["tag*"]
+  "Tags": ["tag*"],
+  "DNS": ["dns_*"]
 }

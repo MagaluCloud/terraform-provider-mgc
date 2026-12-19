@@ -8,6 +8,7 @@ const (
 	ServiceBlockStorage      = "block_storage"
 	ServiceContainerRegistry = "container_registry"
 	ServiceDatabase          = "database"
+	ServiceDNS               = "dns"
 	ServiceKubernetes        = "kubernetes"
 	ServiceLbaas             = "lbaas"
 	ServiceNetwork           = "network"

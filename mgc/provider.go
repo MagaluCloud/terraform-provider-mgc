@@ -11,6 +11,7 @@ import (
 	"github.com/MagaluCloud/terraform-provider-mgc/mgc/blockstorage"
 	"github.com/MagaluCloud/terraform-provider-mgc/mgc/containerregistry"
 	"github.com/MagaluCloud/terraform-provider-mgc/mgc/database"
+	"github.com/MagaluCloud/terraform-provider-mgc/mgc/dns"
 	internalhttp "github.com/MagaluCloud/terraform-provider-mgc/mgc/internal/http"
 	"github.com/MagaluCloud/terraform-provider-mgc/mgc/kubernetes"
 	"github.com/MagaluCloud/terraform-provider-mgc/mgc/lbaas"
@@ -59,6 +60,7 @@ type EndpointsModel struct {
 	BlockStorage      types.String `tfsdk:"block_storage"`
 	ContainerRegistry types.String `tfsdk:"container_registry"`
 	Database          types.String `tfsdk:"database"`
+	DNS               types.String `tfsdk:"dns"`
 	Kubernetes        types.String `tfsdk:"kubernetes"`
 	Lbaas             types.String `tfsdk:"lbaas"`
 	Network           types.String `tfsdk:"network"`
@@ -83,6 +85,7 @@ func (p *mgcProvider) Schema(ctx context.Context, req provider.SchemaRequest, re
 					"block_storage":      endpointAttribute("Custom endpoint for the Block Storage service."),
 					"container_registry": endpointAttribute("Custom endpoint for the Container Registry service."),
 					"database":           endpointAttribute("Custom endpoint for the Database (DBaaS) service."),
+					"dns":                endpointAttribute("Custom endpoint for the Managed DNS service."),
 					"kubernetes":         endpointAttribute("Custom endpoint for the Kubernetes service."),
 					"lbaas":              endpointAttribute("Custom endpoint for the Load Balancer as a Service (LBaaS)."),
 					"network":            endpointAttribute("Custom endpoint for the Network service."),
@@ -165,6 +168,7 @@ func (p *mgcProvider) Resources(ctx context.Context) []func() resource.Resource 
 	resources = append(resources, blockstorage.GetResources()...)
 	resources = append(resources, containerregistry.GetResources()...)
 	resources = append(resources, database.GetResources()...)
+	resources = append(resources, dns.GetResources()...)
 	resources = append(resources, kubernetes.GetResources()...)
 	resources = append(resources, lbaas.GetResources()...)
 	resources = append(resources, network.GetResources()...)
@@ -221,6 +225,7 @@ func NewConfigData(plan ProviderModel, tfVersion string) utils.DataConfig {
 		setEndpoint(endpoints, utils.ServiceBlockStorage, plan.Endpoints.BlockStorage)
 		setEndpoint(endpoints, utils.ServiceContainerRegistry, plan.Endpoints.ContainerRegistry)
 		setEndpoint(endpoints, utils.ServiceDatabase, plan.Endpoints.Database)
+		setEndpoint(endpoints, utils.ServiceDNS, plan.Endpoints.DNS)
 		setEndpoint(endpoints, utils.ServiceKubernetes, plan.Endpoints.Kubernetes)
 		setEndpoint(endpoints, utils.ServiceLbaas, plan.Endpoints.Lbaas)
 		setEndpoint(endpoints, utils.ServiceNetwork, plan.Endpoints.Network)
