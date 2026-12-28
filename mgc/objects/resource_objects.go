@@ -1,5 +1,7 @@
 package objects
 
+//go:generate go run github.com/vektra/mockery/v2@v2.53.6 --name=ObjectService --srcpkg=github.com/MagaluCloud/mgc-sdk-go/objectstorage --output=../internal/mocks --outpkg=mocks
+
 import (
 	"bytes"
 	"context"
@@ -208,6 +210,9 @@ func (r *objectStorageObjects) Create(ctx context.Context, req resource.CreateRe
 	plan.Size = types.Int64Value(objMeta.Size)
 	plan.LastModified = types.StringValue(objMeta.LastModified.Format(time.RFC3339))
 	plan.ContentType = types.StringValue(objMeta.ContentType)
+	if plan.ObjectLockRetainUntilDate.IsUnknown() {
+		plan.ObjectLockRetainUntilDate = r.readRetainUntilDate(ctx, plan.Bucket.ValueString(), plan.Key.ValueString())
+	}
 
 	resp.Diagnostics.Append(resp.State.Set(ctx, &plan)...)
 }
@@ -239,16 +244,18 @@ func (r *objectStorageObjects) Read(ctx context.Context, req resource.ReadReques
 	state.LastModified = types.StringValue(objMeta.LastModified.Format(time.RFC3339))
 	state.ContentType = types.StringValue(objMeta.ContentType)
 
-	lockInfo, err := r.objects.GetObjectLockInfo(ctx, bucketName, objectKey)
-	if err != nil {
-		state.ObjectLockRetainUntilDate = types.StringNull()
-	} else if lockInfo.Locked && lockInfo.RetainUntilDate != nil {
-		state.ObjectLockRetainUntilDate = types.StringValue(lockInfo.RetainUntilDate.Format(time.RFC3339))
-	} else {
-		state.ObjectLockRetainUntilDate = types.StringNull()
-	}
+	state.ObjectLockRetainUntilDate = r.readRetainUntilDate(ctx, bucketName, objectKey)
 
 	resp.Diagnostics.Append(resp.State.Set(ctx, &state)...)
+}
+
+// readRetainUntilDate returns the date the object is locked until, or null if it has no lock.
+func (r *objectStorageObjects) readRetainUntilDate(ctx context.Context, bucketName, objectKey string) types.String {
+	lockInfo, err := r.objects.GetObjectLockInfo(ctx, bucketName, objectKey)
+	if err != nil || !lockInfo.Locked || lockInfo.RetainUntilDate == nil {
+		return types.StringNull()
+	}
+	return types.StringValue(lockInfo.RetainUntilDate.Format(time.RFC3339))
 }
 
 func (r *objectStorageObjects) contentChanged(ctx context.Context, plan, state *ObjectStorageObject) (bool, error) {
@@ -320,7 +327,8 @@ func (r *objectStorageObjects) Update(ctx context.Context, req resource.UpdateRe
 		}
 	}
 
-	if !plan.ObjectLockRetainUntilDate.Equal(state.ObjectLockRetainUntilDate) {
+	// Unknown means the date is not in the configuration, so the lock is left as it is.
+	if !plan.ObjectLockRetainUntilDate.IsUnknown() && !plan.ObjectLockRetainUntilDate.Equal(state.ObjectLockRetainUntilDate) {
 		if plan.ObjectLockRetainUntilDate.IsNull() || plan.ObjectLockRetainUntilDate.ValueString() == "" {
 			if err := r.objects.UnlockObject(ctx, plan.Bucket.ValueString(), plan.Key.ValueString()); err != nil {
 				resp.Diagnostics.AddError("Error unlocking object",
@@ -353,6 +361,9 @@ func (r *objectStorageObjects) Update(ctx context.Context, req resource.UpdateRe
 	plan.Size = types.Int64Value(objMeta.Size)
 	plan.LastModified = types.StringValue(objMeta.LastModified.Format(time.RFC3339))
 	plan.ContentType = types.StringValue(objMeta.ContentType)
+	if plan.ObjectLockRetainUntilDate.IsUnknown() {
+		plan.ObjectLockRetainUntilDate = r.readRetainUntilDate(ctx, plan.Bucket.ValueString(), plan.Key.ValueString())
+	}
 
 	resp.Diagnostics.Append(resp.State.Set(ctx, &plan)...)
 }
